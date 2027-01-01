@@ -35,18 +35,18 @@ function AppContent() {
         <Header />
       <main>
         <Hero />
-        <WhoWeAre />
-        <WhyChooseUs />
         <ServicesGrid />
         <Pricing />
-        <PromiseBento />
-        <HowItWorks />
         <ServiceZones />
-        <OurPriority />
+        <HowItWorks />
+        <ContactAndMap />
+        <PromiseBento />
+        <WhoWeAre />
+        <WhyChooseUs />
         <WhyUsBanner />
+        <OurPriority />
         <Testimonials />
         <FaqSection />
-        <ContactAndMap />
       </main>
       <Footer />
       <FloatingWhatsApp />

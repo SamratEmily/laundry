@@ -12,9 +12,9 @@ const COPY = {
     home: 'Home',
     services: 'Services',
     pricing: 'Pricing',
-    about: 'About',
-    reviews: 'Testimonials',
-    faq: 'FAQ',
+    areas: 'Areas',
+    location: 'Location',
+    reviews: 'Reviews',
     contact: 'Contact',
     cta: 'Schedule A Pickup',
     allServices: 'All Services',
@@ -33,9 +33,9 @@ const COPY = {
     home: 'الرئيسية',
     services: 'الخدمات',
     pricing: 'الأسعار',
-    about: 'من نحن',
+    areas: 'المناطق',
+    location: 'موقعنا',
     reviews: 'آراء العملاء',
-    faq: 'الأسئلة الشائعة',
     contact: 'تواصل معنا',
     cta: 'احجز استلاماً',
     allServices: 'جميع الخدمات',
@@ -82,9 +82,9 @@ export default function Header() {
           : 'bg-[#FAF9F5]/80 backdrop-blur-md border-b border-transparent'
       }`}
     >
-      <div className="page-wrap py-3.5 flex items-center justify-between gap-4">
-        <a href="#top" className="flex items-center gap-3 no-underline shrink-0">
-          <div className="w-11 h-11 rounded-2xl bg-[#0B3B2E] overflow-hidden shadow-md ring-1 ring-[#C89D46]/50 flex items-center justify-center">
+      <div className="page-wrap py-2.5 sm:py-3.5 flex items-center justify-between gap-2.5 sm:gap-4">
+        <a href="#top" className="flex items-center gap-2.5 sm:gap-3 no-underline shrink-0">
+          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-[#0B3B2E] overflow-hidden shadow-md ring-1 ring-[#C89D46]/50 flex items-center justify-center">
             <img
               src={logoIcon}
               alt="Afrin Laundry"
@@ -92,10 +92,10 @@ export default function Header() {
             />
           </div>
           <div className="leading-tight">
-            <div className="font-display font-bold text-[1.4rem] text-[#0B3B2E] tracking-tight">
+            <div className="font-display font-bold text-[1.2rem] sm:text-[1.4rem] text-[#0B3B2E] tracking-tight">
               {t.brand}
             </div>
-            <div className="text-[0.65rem] font-bold tracking-[0.22em] uppercase text-[#C89D46]">
+            <div className="text-[0.6rem] sm:text-[0.65rem] font-bold tracking-[0.2em] sm:tracking-[0.22em] uppercase text-[#C89D46]">
               {t.sub}
             </div>
           </div>
@@ -171,22 +171,22 @@ export default function Header() {
             {t.pricing}
           </a>
           <a
-            href="#about"
+            href="#areas"
             className="text-sm font-semibold text-[#0E1B16] hover:text-[#C89D46] transition-colors no-underline"
           >
-            {t.about}
+            {t.areas}
+          </a>
+          <a
+            href="#locations"
+            className="text-sm font-semibold text-[#0E1B16] hover:text-[#C89D46] transition-colors no-underline"
+          >
+            {t.location}
           </a>
           <a
             href="#reviews"
             className="text-sm font-semibold text-[#0E1B16] hover:text-[#C89D46] transition-colors no-underline"
           >
             {t.reviews}
-          </a>
-          <a
-            href="#faq"
-            className="text-sm font-semibold text-[#0E1B16] hover:text-[#C89D46] transition-colors no-underline"
-          >
-            {t.faq}
           </a>
           <a
             href="#contact"
@@ -242,9 +242,9 @@ export default function Header() {
                   { label: t.home, href: '#top' },
                   { label: t.services, href: '#services' },
                   { label: t.pricing, href: '#pricing' },
-                  { label: t.about, href: '#about' },
+                  { label: t.areas, href: '#areas' },
+                  { label: t.location, href: '#locations' },
                   { label: t.reviews, href: '#reviews' },
-                  { label: t.faq, href: '#faq' },
                   { label: t.contact, href: '#contact' },
                 ].map((item) => (
                   <a
