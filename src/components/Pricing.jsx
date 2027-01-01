@@ -1,222 +1,358 @@
-import { motion } from 'framer-motion'
-import { Check, Zap, Crown, Sparkles, ShirtIcon, Star } from 'lucide-react'
+import { Shirt, Star, Crown, CheckCircle2, Sparkles } from 'lucide-react'
 import WhatsAppButton from './WhatsAppButton'
+import { Reveal, StaggerGrid, StaggerItem } from './MotionPrimitives'
 import { useLang } from '../context/LanguageContext'
-import translations from '../i18n/translations'
-import pricingBg from '../assets/pricing.png'
 
-const PACKAGE_META = [
-  { id: 'basic', name: 'Basic', price: 12, unit: 'SAR/kg', icon: ShirtIcon, color: '#2d5a8e', bgColor: '#eef4ff', popular: false },
-  { id: 'premium', name: 'Premium', price: 18, unit: 'SAR/kg', icon: Star, color: '#c9a84c', bgColor: '#fffbf0', popular: true },
-  { id: 'vip', name: 'VIP', price: 25, unit: 'SAR/kg', icon: Crown, color: '#0f2540', bgColor: '#f0f4ff', popular: false },
-]
-
-const SPECIAL_ITEM_META = [
-  { price: '14 SAR/piece', icon: '🕌' },
-  { price: '18 SAR/kg', icon: '👔' },
-  { price: '20 SAR/piece', icon: '👗' },
-  { price: '15 SAR/kg', icon: '🛏️' },
-]
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: (i) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.12, duration: 0.5, ease: 'easeOut' },
-  }),
+const COPY = {
+  en: {
+    eyebrow: 'Transparent Pricing',
+    titleStart: 'Simple, Honest',
+    titleGold: 'Pricing',
+    sub: 'No hidden fees. No surprises. Just clean clothes at fair prices.',
+    mostPopular: 'Most Popular',
+    unit: 'SAR/kg',
+    specialTitle: 'Special Item Pricing',
+    specialSub: 'Tailored rates for specific garments — common for Hajj & Umrah pilgrims.',
+    bookItem: 'Book Item',
+    minimumNote:
+      'Minimum order: 3 kg for per-kg packages. All prices include free hotel pickup & delivery within Makkah service zones.',
+    packages: [
+      {
+        name: 'Basic',
+        icon: Shirt,
+        price: '12',
+        tagline: 'Great value for everyday clothes',
+        featured: false,
+        btnLabel: 'Book Basic',
+        features: [
+          'Wash & Fold',
+          'Regular detergent',
+          '24-hour turnaround',
+          'Free pickup',
+          'Hotel delivery',
+        ],
+      },
+      {
+        name: 'Premium',
+        icon: Star,
+        price: '18',
+        tagline: 'Best seller — most pilgrims choose this',
+        featured: true,
+        btnLabel: 'Book Premium',
+        features: [
+          'Wash, Dry & Fold',
+          'Premium detergent',
+          '18-hour turnaround',
+          'Free pickup & delivery',
+          'Fabric softener included',
+          'Individual item bagging',
+        ],
+      },
+      {
+        name: 'VIP',
+        icon: Crown,
+        price: '25',
+        tagline: 'White-glove treatment for your finest garments',
+        featured: false,
+        btnLabel: 'Book VIP',
+        features: [
+          'Wash, Dry, Iron & Fold',
+          'Luxury detergent',
+          '12-hour express turnaround',
+          'Priority pickup (15 min)',
+          'Fabric softener & perfume',
+          'Individual garment care',
+          'Stain treatment included',
+          'Branded packaging',
+        ],
+      },
+    ],
+    specialItems: [
+      {
+        name: 'Ihram (Top + Bottom)',
+        desc: 'Gentle fragrance-free wash + fold',
+        price: '15 SAR',
+      },
+      {
+        name: 'Formal Wear / Thobe',
+        desc: 'Washed, steam-pressed & hung',
+        price: '10 SAR',
+      },
+      {
+        name: 'Abaya / Jalabiya',
+        desc: 'Delicate care cycle + steam press',
+        price: '15 SAR',
+      },
+      {
+        name: 'Bed Sheets / Linen',
+        desc: 'Hygienic hot wash & crisp fold',
+        price: '20 SAR',
+      },
+    ],
+  },
+  ar: {
+    eyebrow: 'أسعار شفافة',
+    titleStart: 'أسعار بسيطة',
+    titleGold: 'وصادقة',
+    sub: 'لا رسوم خفية. لا مفاجآت. فقط ملابس نظيفة بأسعار عادلة.',
+    mostPopular: 'الأكثر شعبية',
+    unit: 'ريال/كغ',
+    specialTitle: 'أسعار القطع الخاصة',
+    specialSub: 'أسعار مخصصة لملابس معينة — شائعة لحجاج ومعتمرين بيت الله الحرام.',
+    bookItem: 'اطلب الآن',
+    minimumNote:
+      'الحد الأدنى لباقات الكيلو: 3 كغ. جميع الأسعار تشمل الاستلام والتوصيل المجاني داخل مناطق الخدمة في مكة.',
+    packages: [
+      {
+        name: 'الأساسية',
+        icon: Shirt,
+        price: '12',
+        tagline: 'قيمة ممتازة للملابس اليومية',
+        featured: false,
+        btnLabel: 'احجز الأساسية',
+        features: [
+          'غسيل وطي',
+          'منظف قياسي',
+          'تسليم خلال 24 ساعة',
+          'استلام مجاني',
+          'توصيل للفندق',
+        ],
+      },
+      {
+        name: 'بريميوم',
+        icon: Star,
+        price: '18',
+        tagline: 'الأكثر مبيعاً — اختيار معظم الحجاج والمعتمرين',
+        featured: true,
+        btnLabel: 'احجز بريميوم',
+        features: [
+          'غسيل وتجفيف وطي',
+          'منظف ممتاز فاخر',
+          'تسليم خلال 18 ساعة',
+          'استلام وتوصيل مجاني',
+          'منعم أقمشة مشمول',
+          'تغليف فردي للملابس',
+        ],
+      },
+      {
+        name: 'VIP الفاخرة',
+        icon: Crown,
+        price: '25',
+        tagline: 'عناية فائقة لأفخر ملابسك وثيابك',
+        featured: false,
+        btnLabel: 'احجز VIP',
+        features: [
+          'غسيل وتجفيف وكي وطي',
+          'منظف فاخر مخصص',
+          'تسليم إكسبريس خلال 12 ساعة',
+          'أولوية الاستلام (15 دقيقة)',
+          'منعم أقمشة وعطر فاخر',
+          'عناية فردية لكل قطعة',
+          'معالجة البقع مشمولة',
+          'تغليف فاخر بعلامة مغسلة عفرين',
+        ],
+      },
+    ],
+    specialItems: [
+      {
+        name: 'طقم الإحرام (إزار + رداء)',
+        desc: 'غسيل لطيف خالٍ من العطور + طي',
+        price: '15 ريال',
+      },
+      {
+        name: 'ثوب / ملابس رسمية',
+        desc: 'غسيل وكي بالبخار وتعليق',
+        price: '10 ريال',
+      },
+      {
+        name: 'عباءة / جلابية',
+        desc: 'دورة عناية حساسة + كي بالبخار',
+        price: '15 ريال',
+      },
+      {
+        name: 'مفارش وأغطية سرير',
+        desc: 'غسيل صحي ساخن وطي أنيق',
+        price: '20 ريال',
+      },
+    ],
+  },
 }
 
 export default function Pricing() {
   const { lang } = useLang()
-  const t = translations[lang].pricing
+  const t = COPY[lang] || COPY.en
 
   return (
-    <section id="pricing" className="py-20 lg:py-28 bg-white relative overflow-hidden">
-      {/* Decorative background image */}
-      <div
-        className="absolute top-0 right-0 w-1/3 h-full bg-contain bg-no-repeat bg-right-top opacity-[0.06] pointer-events-none"
-        style={{ backgroundImage: `url(${pricingBg})` }}
-      />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section header */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.55 }}
-          className="text-center mb-14"
-        >
-          <div className="inline-flex items-center gap-2 bg-[#c9a84c]/15 text-[#a8882e] px-4 py-1.5 rounded-full text-sm font-semibold mb-4">
-            <Sparkles size={14} />
-            {t.badge}
-          </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0f2540] mb-4">
-            {t.h2Part1}{' '}
-            <span className="text-gradient-gold">{t.h2Highlight}</span>
+    <section id="pricing" className="py-14 md:py-20">
+      <div className="page-wrap">
+        {/* Heading */}
+        <Reveal className="text-center max-w-2xl mx-auto mb-14">
+          <div className="eyebrow-pill mb-4">{t.eyebrow}</div>
+          <h2
+            className="font-display font-bold text-[#0B3B2E] leading-[1.12] mb-3"
+            style={{ fontSize: 'clamp(2.1rem, 4.2vw, 3.3rem)' }}
+          >
+            {t.titleStart}{' '}
+            <span className="text-[#C89D46]">{t.titleGold}</span>
           </h2>
-          <p className="text-gray-500 text-lg max-w-xl mx-auto">
-            {t.sub}
-          </p>
-        </motion.div>
+          <p className="text-[#4E635A] text-base m-0">{t.sub}</p>
+        </Reveal>
 
-        {/* Package cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
-          {PACKAGE_META.map((pkg, i) => {
+        {/* 3 Tiered Pricing Cards */}
+        <StaggerGrid
+          className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-7 items-stretch mb-16"
+          stagger={0.09}
+        >
+          {t.packages.map((pkg) => {
             const Icon = pkg.icon
-            const pkgT = t.packages[i]
             return (
-              <motion.div
-                key={pkg.id}
-                custom={i}
-                variants={cardVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                whileHover={{ y: -6, transition: { duration: 0.2 } }}
-                className={`relative rounded-3xl p-7 flex flex-col ${
-                  pkg.popular
-                    ? 'bg-primary-gradient text-white shadow-2xl shadow-[#1a3a5c]/30 scale-[1.03] z-10'
-                    : 'bg-white border border-gray-100 card-shadow'
+              <StaggerItem
+                key={pkg.name}
+                className={`relative rounded-[28px] p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 ${
+                  pkg.featured
+                    ? 'emerald-gradient text-white shadow-2xl shadow-[#0B3B2E]/25 ring-2 ring-[#C89D46]/65 lg:-translate-y-2'
+                    : 'luxury-card text-[#0E1B16]'
                 }`}
               >
-                {pkg.popular && (
-                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-gold-gradient text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-lg whitespace-nowrap">
-                    {t.mostPopular}
+                {/* Floating Most Popular Badge */}
+                {pkg.featured && (
+                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-[#C89D46] text-[#07241C] text-xs font-extrabold shadow-md whitespace-nowrap">
+                    <Star size={12} className="fill-current" />
+                    <span>{t.mostPopular}</span>
                   </div>
                 )}
 
-                {/* Icon + name */}
-                <div className="flex items-center gap-3 mb-4">
-                  <div
-                    className="w-11 h-11 rounded-xl flex items-center justify-center shadow-sm"
-                    style={{
-                      backgroundColor: pkg.popular ? 'rgba(201,168,76,0.25)' : pkg.bgColor,
-                    }}
-                  >
-                    <Icon size={20} style={{ color: pkg.popular ? '#e2c276' : pkg.color }} />
-                  </div>
-                  <div>
-                    <h3
-                      className={`font-extrabold text-xl ${
-                        pkg.popular ? 'text-white' : 'text-[#0f2540]'
+                <div>
+                  {/* Icon + Package Header */}
+                  <div className="flex items-start gap-3.5 mb-6">
+                    <div
+                      className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 ${
+                        pkg.featured
+                          ? 'bg-[#C89D46]/20 text-[#E5C170] ring-1 ring-[#E5C170]/35'
+                          : 'bg-[#FBF5E6] text-[#0B3B2E] ring-1 ring-[#C89D46]/30'
                       }`}
                     >
-                      {pkg.name}
-                    </h3>
-                    <p
-                      className={`text-xs font-medium ${
-                        pkg.popular ? 'text-white/60' : 'text-gray-400'
-                      }`}
-                    >
-                      {pkgT.tagline}
-                    </p>
+                      <Icon size={21} strokeWidth={1.9} />
+                    </div>
+                    <div>
+                      <h3
+                        className={`font-bold text-xl leading-tight m-0 ${
+                          pkg.featured ? 'text-white' : 'text-[#0B3B2E]'
+                        }`}
+                      >
+                        {pkg.name}
+                      </h3>
+                      <p
+                        className={`text-xs mt-1 m-0 ${
+                          pkg.featured ? 'text-white/75' : 'text-[#4E635A]'
+                        }`}
+                      >
+                        {pkg.tagline}
+                      </p>
+                    </div>
                   </div>
-                </div>
 
-                {/* Price */}
-                <div className="mb-6">
-                  <div className="flex items-end gap-1">
+                  {/* Price */}
+                  <div className="flex items-baseline gap-2 mb-6 pb-6 border-b border-current/10">
                     <span
-                      className={`text-5xl font-black ${
-                        pkg.popular ? 'text-[#e2c276]' : 'text-[#0f2540]'
+                      className={`font-display font-bold text-5xl leading-none ${
+                        pkg.featured ? 'text-[#E5C170]' : 'text-[#0B3B2E]'
                       }`}
                     >
                       {pkg.price}
                     </span>
                     <span
-                      className={`text-base font-semibold mb-2 ${
-                        pkg.popular ? 'text-white/60' : 'text-gray-400'
+                      className={`text-sm font-semibold ${
+                        pkg.featured ? 'text-white/75' : 'text-[#4E635A]'
                       }`}
                     >
-                      {pkg.unit}
+                      {t.unit}
                     </span>
                   </div>
+
+                  {/* Features Checklist */}
+                  <ul className="space-y-3 list-none p-0 m-0 mb-8">
+                    {pkg.features.map((feat) => (
+                      <li
+                        key={feat}
+                        className={`flex items-center gap-2.5 text-sm ${
+                          pkg.featured ? 'text-white/90' : 'text-[#0E1B16]/85'
+                        }`}
+                      >
+                        <CheckCircle2
+                          size={16}
+                          className={`shrink-0 ${
+                            pkg.featured ? 'text-[#E5C170]' : 'text-[#16A34A]'
+                          }`}
+                        />
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
-                {/* Features */}
-                <ul className="flex-1 space-y-2.5 mb-7">
-                  {pkgT.features.map((feat) => (
-                    <li key={feat} className="flex items-center gap-2.5">
-                      <div
-                        className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 ${
-                          pkg.popular ? 'bg-[#c9a84c]/30' : 'bg-green-100'
-                        }`}
-                      >
-                        <Check
-                          size={12}
-                          strokeWidth={3}
-                          className={pkg.popular ? 'text-[#e2c276]' : 'text-green-600'}
-                        />
-                      </div>
-                      <span
-                        className={`text-sm font-medium ${
-                          pkg.popular ? 'text-white/85' : 'text-gray-600'
-                        }`}
-                      >
-                        {feat}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-
+                {/* CTA */}
                 <WhatsAppButton
-                  packageName={pkg.name}
-                  label={pkgT.btnLabel}
+                  packageName={`${pkg.name} (${pkg.price} ${t.unit})`}
+                  label={pkg.btnLabel}
                   size="md"
-                  variant={pkg.popular ? 'filled' : 'outline'}
-                  className={`w-full justify-center ${
-                    !pkg.popular
-                      ? 'border-[#25D366] text-[#25D366] hover:bg-[#25D366] hover:text-white'
-                      : ''
-                  }`}
+                  variant={pkg.featured ? 'gold' : 'ivory'}
+                  showWhatsAppIcon
+                  className="w-full"
                 />
-              </motion.div>
+              </StaggerItem>
             )
           })}
-        </div>
+        </StaggerGrid>
 
-        {/* Special items */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.55 }}
-        >
-          <div className="text-center mb-8">
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0f2540] mb-2">
+        {/* Special Item Pricing */}
+        <Reveal className="bg-[#F2EFE7]/85 border border-[#0B3B2E]/10 rounded-[28px] p-6 sm:p-9">
+          <div className="text-center max-w-xl mx-auto mb-8">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold tracking-[0.16em] uppercase text-[#C89D46] mb-2">
+              <Sparkles size={13} />
+              <span>Hajj &amp; Umrah Essentials</span>
+            </div>
+            <h3 className="font-display font-bold text-2xl sm:text-3xl text-[#0B3B2E] mb-1.5">
               {t.specialTitle}
             </h3>
-            <p className="text-gray-500">{t.specialSub}</p>
+            <p className="text-[#4E635A] text-sm m-0">{t.specialSub}</p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {t.specialItems.map((item, i) => (
-              <motion.div
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+            {t.specialItems.map((item) => (
+              <div
                 key={item.name}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.08, duration: 0.4 }}
-                whileHover={{ y: -3, transition: { duration: 0.18 } }}
-                className="bg-[#f8f9fb] border border-gray-100 rounded-2xl p-5 flex flex-col items-center text-center card-shadow hover:border-[#c9a84c]/40 transition-all duration-200"
+                className="bg-white rounded-2xl p-5 border border-[#0B3B2E]/8 shadow-xs flex flex-col justify-between gap-4"
               >
-                <span className="text-3xl mb-3">{SPECIAL_ITEM_META[i].icon}</span>
-                <h4 className="font-bold text-[#0f2540] text-sm mb-1">{item.name}</h4>
-                <p className="text-gray-400 text-xs mb-3">{item.desc}</p>
-                <span className="bg-gold-gradient text-white text-sm font-extrabold px-3 py-1 rounded-full">
-                  {SPECIAL_ITEM_META[i].price}
-                </span>
-              </motion.div>
+                <div>
+                  <div className="flex items-start justify-between gap-2 mb-1.5">
+                    <h4 className="font-bold text-sm text-[#0B3B2E] leading-snug m-0">
+                      {item.name}
+                    </h4>
+                    <span className="font-extrabold text-sm text-[#C89D46] whitespace-nowrap shrink-0">
+                      {item.price}
+                    </span>
+                  </div>
+                  <p className="text-xs text-[#4E635A] m-0 leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+
+                <WhatsAppButton
+                  serviceType={`${item.name} (${item.price})`}
+                  label={t.bookItem}
+                  size="sm"
+                  variant="emerald"
+                  className="w-full"
+                />
+              </div>
             ))}
           </div>
 
-          {/* Note */}
-          <div className="mt-6 flex items-center justify-center gap-2 text-gray-400 text-sm">
-            <Zap size={14} className="text-[#c9a84c]" />
-            <span>{t.minimumNote}</span>
-          </div>
-        </motion.div>
+          <p className="text-center text-xs text-[#4E635A] font-medium m-0">
+            {t.minimumNote}
+          </p>
+        </Reveal>
       </div>
     </section>
   )

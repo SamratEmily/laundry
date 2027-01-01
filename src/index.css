@@ -1,41 +1,54 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #1a3a5c;
-  --color-primary-dark: #0f2540;
-  --color-primary-light: #2d5a8e;
-  --color-gold: #c9a84c;
-  --color-gold-light: #e2c276;
-  --color-gold-dark: #a8882e;
-  --color-surface: #f8f9fb;
-  --color-surface-alt: #eef1f6;
-  --color-whatsapp: #25D366;
-  --color-whatsapp-dark: #1da851;
-}
+  /* 60% Warm Ivory & Neutral Surfaces */
+  --color-canvas: #FAF9F5;
+  --color-canvas-alt: #F2EFE7;
+  --color-surface: #FFFFFF;
 
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
+  /* 30% Deep Makkah Emerald & Obsidian */
+  --color-obsidian: #07241C;
+  --color-forest: #0B3B2E;
+  --color-emerald: #16A34A;
+  --color-emerald-dark: #15803D;
+  --color-emerald-soft: #E8F5EC;
+
+  /* 10% Warm Champagne Gold & Semantic Accents */
+  --color-gold: #C89D46;
+  --color-gold-light: #E5C170;
+  --color-urgent: #DC2626;
+  --color-urgent-soft: #FEF2F2;
+
+  /* Typography */
+  --color-ink: #0E1B16;
+  --color-body: #4E635A;
+  --color-muted: #6B7E74;
 }
 
 @keyframes whatsapp-pulse {
-  0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
-  70% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.55); }
+  70% { box-shadow: 0 0 0 14px rgba(22, 163, 74, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 84px;
   }
 
   body {
     margin: 0;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    background-color: #ffffff;
-    color: #1a1a2e;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #FAF9F5;
+    color: #0E1B16;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  html[dir='rtl'] body {
+    font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif;
   }
 
   * {
@@ -44,34 +57,156 @@
 }
 
 @layer utilities {
-  .text-gradient-gold {
-    background: linear-gradient(135deg, #c9a84c, #e2c276);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+  .font-display {
+    font-family: 'Playfair Display', Georgia, serif;
   }
 
-  .bg-primary-gradient {
-    background: linear-gradient(135deg, #1a3a5c 0%, #0f2540 100%);
+  html[dir='rtl'] .font-display {
+    font-family: 'Cairo', system-ui, sans-serif;
   }
 
-  .bg-gold-gradient {
-    background: linear-gradient(135deg, #c9a84c 0%, #a8882e 100%);
+  .page-wrap {
+    max-width: 1180px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 20px;
+    padding-right: 20px;
   }
 
-  .card-shadow {
-    box-shadow: 0 4px 24px rgba(26, 58, 92, 0.10), 0 1.5px 6px rgba(26, 58, 92, 0.07);
+  .section-shell {
+    max-width: 1180px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 72px 20px;
   }
 
-  .card-shadow-lg {
-    box-shadow: 0 8px 40px rgba(26, 58, 92, 0.15), 0 2px 10px rgba(26, 58, 92, 0.10);
+  .eyebrow-pill,
+  .section-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background-color: #FBF5E6;
+    color: #0B3B2E;
+    border: 1px solid rgba(200, 157, 70, 0.35);
+  }
+
+  .eyebrow-pill-dark {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background-color: rgba(200, 157, 70, 0.18);
+    color: #E5C170;
+    border: 1px solid rgba(229, 193, 112, 0.35);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.9rem, 4vw, 2.85rem);
+    font-weight: 700;
+    line-height: 1.14;
+    letter-spacing: -0.02em;
+    color: #0B3B2E;
+  }
+
+  html[dir='rtl'] .section-title {
+    font-family: 'Cairo', system-ui, sans-serif;
+    letter-spacing: 0;
+  }
+
+  .section-lead {
+    color: #4E635A;
+    font-size: 1.02rem;
+    line-height: 1.65;
+    max-width: 620px;
+  }
+
+  .luxury-card,
+  .modern-card {
+    background-color: #FFFFFF;
+    border: 1px solid rgba(11, 59, 46, 0.09);
+    box-shadow: 0 2px 6px rgba(11, 59, 46, 0.04), 0 14px 34px -16px rgba(11, 59, 46, 0.1);
+    transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+  }
+
+  .luxury-card:hover,
+  .modern-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(11, 59, 46, 0.06), 0 22px 44px -18px rgba(11, 59, 46, 0.16);
+    border-color: rgba(200, 157, 70, 0.42);
+  }
+
+  .obsidian-surface {
+    background: radial-gradient(circle at 82% 12%, rgba(200, 157, 70, 0.14) 0%, transparent 45%),
+      radial-gradient(circle at 12% 88%, rgba(22, 163, 74, 0.14) 0%, transparent 42%),
+      linear-gradient(160deg, #0B3B2E 0%, #07241C 100%);
+  }
+
+  .emerald-gradient {
+    background: linear-gradient(145deg, #0B3B2E 0%, #114F3D 55%, #07241C 100%);
+  }
+
+  .gold-gradient {
+    background: linear-gradient(145deg, #E5C170 0%, #C89D46 100%);
   }
 
   .whatsapp-glow {
-    animation: whatsapp-pulse 2s infinite;
+    animation: whatsapp-pulse 2.2s infinite;
   }
+}
 
-  .float-animation {
-    animation: float 3s ease-in-out infinite;
-  }
+/* Modern Accordion Styling */
+details.modern-accordion {
+  background: #FFFFFF;
+  border-radius: 18px;
+  border: 1px solid rgba(11, 59, 46, 0.09);
+  box-shadow: 0 2px 6px rgba(11, 59, 46, 0.04);
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+details.modern-accordion[open] {
+  border-color: rgba(200, 157, 70, 0.45);
+  box-shadow: 0 12px 30px -14px rgba(11, 59, 46, 0.14);
+}
+
+details.modern-accordion summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 18px 22px;
+  font-weight: 700;
+  color: #0B3B2E;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  transition: background-color 0.15s ease;
+}
+
+details.modern-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+details.modern-accordion summary:hover {
+  background-color: #FAF9F5;
+}
+
+details.modern-accordion[open] summary {
+  background-color: #FBF5E6;
+  color: #0B3B2E;
+}
+
+details.modern-accordion[open] summary .acc-chevron {
+  transform: rotate(180deg);
 }

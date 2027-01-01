@@ -1,139 +1,175 @@
-import { motion } from 'framer-motion'
-import { Check, X, Trophy } from 'lucide-react'
-import WhatsAppButton from './WhatsAppButton'
+import { Zap, Sparkles, Clock, ShieldCheck, MessageSquare, Award, Check, X } from 'lucide-react'
 import { useLang } from '../context/LanguageContext'
-import translations from '../i18n/translations'
-import serviceBanner from '../assets/24_7_service.png'
 
-const COMPARISON_VALUES = [
-  { us: true, others: false },
-  { us: true, others: false },
-  { us: true, others: false },
-  { us: true, others: false },
-  { us: true, others: false },
-  { us: true, others: 'Partial' },
-  { us: true, others: 'Partial' },
-  { us: true, others: false },
-  { us: false, others: false },
-  { us: true, others: false },
-  { us: true, others: 'Partial' },
-  { us: true, others: false },
-]
-
-function CellIcon({ value }) {
-  if (value === true) {
-    return (
-      <div className="w-7 h-7 rounded-full bg-green-100 flex items-center justify-center mx-auto">
-        <Check size={14} className="text-green-600" strokeWidth={3} />
-      </div>
-    )
-  }
-  if (value === false) {
-    return (
-      <div className="w-7 h-7 rounded-full bg-red-100 flex items-center justify-center mx-auto">
-        <X size={14} className="text-red-400" strokeWidth={3} />
-      </div>
-    )
-  }
-  return (
-    <span className="text-amber-500 text-sm font-semibold">{value}</span>
-  )
+const COPY = {
+  en: {
+    eyebrow: 'Why Choose Us',
+    title: 'Why choose Easy Laundry Makkah?',
+    lead: 'Compare our hospitality-grade service with typical local laundries. Faster arrival, clearer communication, and superior fabric care.',
+    tableTitle: 'Easy Laundry Makkah vs. Traditional Services',
+    colFeature: 'Feature',
+    colUs: 'Easy Laundry Makkah',
+    colOthers: 'Other Services',
+    rows: [
+      { feature: 'Pickup time', us: '15 minutes', others: '2–4 hours' },
+      { feature: 'Operating hours', us: 'Around the clock (24/7)', others: 'Limited hours' },
+      { feature: 'Customer support', us: 'Multi-language (En, Ar, Ur)', others: 'Primarily Arabic' },
+      { feature: 'Delivery charge', us: 'Always free', others: 'Often extra' },
+      { feature: 'Urgent orders', us: 'Ready in 1 hour', others: '24-hour minimum' },
+    ],
+    features: [
+      {
+        icon: Zap,
+        title: 'Lightning Fast',
+        desc: 'Our team arrives in just 15 minutes. We respect your schedule during your busy Hajj or Umrah journey.',
+      },
+      {
+        icon: Sparkles,
+        title: 'Premium Quality',
+        desc: 'Expert fabric care with free hotel pickup and delivery, so you never have to leave your stay.',
+      },
+      {
+        icon: Clock,
+        title: '24/7 Availability',
+        desc: 'At your service day and night. Whether it is 2 PM or 2 AM, our express team is ready to assist.',
+      },
+      {
+        icon: ShieldCheck,
+        title: 'Secure & Reliable',
+        desc: 'Individual bag handling and careful garment tracking ensure every item returns safely and neatly folded.',
+      },
+      {
+        icon: MessageSquare,
+        title: 'Fluent Communication',
+        desc: 'Friendly, responsive WhatsApp support in English, Arabic, and Urdu for effortless booking.',
+      },
+      {
+        icon: Award,
+        title: 'Trusted Excellence',
+        desc: 'Trusted by 12,000+ pilgrims and Makkah residents with a 4.9-star satisfaction rating.',
+      },
+    ],
+  },
+  ar: {
+    eyebrow: 'لماذا تختارنا',
+    title: 'لماذا تختار إيزي لوندري مكة؟',
+    lead: 'قارن خدمتنا الفندقية الفاخرة مع المغاسل التقليدية. وصول أسرع وتواصل أوضح وعناية فائقة بالأقمشة.',
+    tableTitle: 'إيزي لوندري مكة مقابل الخدمات التقليدية',
+    colFeature: 'الميزة',
+    colUs: 'إيزي لوندري مكة',
+    colOthers: 'الخدمات الأخرى',
+    rows: [
+      { feature: 'وقت الاستلام', us: '15 دقيقة', others: '2–4 ساعات' },
+      { feature: 'ساعات العمل', us: 'على مدار الساعة (24/7)', others: 'ساعات محدودة' },
+      { feature: 'دعم العملاء', us: 'متعدد اللغات (عربي، إنجليزي، أوردو)', others: 'لغة واحدة غالباً' },
+      { feature: 'رسوم التوصيل', us: 'مجاني دائماً', others: 'رسوم إضافية غالباً' },
+      { feature: 'الطلبات المستعجلة', us: 'جاهز خلال ساعة', others: 'حد أدنى 24 ساعة' },
+    ],
+    features: [
+      {
+        icon: Zap,
+        title: 'سرعة فائقة',
+        desc: 'يصل فريقنا خلال 15 دقيقة فقط. نحترم جدولك خاصة خلال رحلة الحج أو العمرة.',
+      },
+      {
+        icon: Sparkles,
+        title: 'جودة فاخرة',
+        desc: 'عناية احترافية بالأقمشة مع استلام وتوصيل مجاني دون الحاجة لمغادرة فندقك.',
+      },
+      {
+        icon: Clock,
+        title: 'متاح 24/7',
+        desc: 'في خدمتك ليلاً ونهاراً، سواء في الثانية ظهراً أو الثانية فجراً.',
+      },
+      {
+        icon: ShieldCheck,
+        title: 'آمن وموثوق',
+        desc: 'تغليف فردي وتتبع دقيق للملابس لضمان عودة كل قطعة بأمان.',
+      },
+      {
+        icon: MessageSquare,
+        title: 'تواصل سلس',
+        desc: 'دعم سريع وودود باللغات العربية والإنجليزية والأوردو لحجز مريح.',
+      },
+      {
+        icon: Award,
+        title: 'تميز موثوق',
+        desc: 'موثوق من قبل أكثر من 12,000 حاج ومقيم في مكة بتقييم 4.9 نجوم.',
+      },
+    ],
+  },
 }
 
 export default function ComparisonTable() {
   const { lang } = useLang()
-  const t = translations[lang].comparison
+  const t = COPY[lang] || COPY.en
 
   return (
-    <section id="services" className="py-20 lg:py-28 bg-[#f8f9fb]">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section header */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.55 }}
-          className="text-center mb-12"
-        >
-          <div className="inline-flex items-center gap-2 bg-[#c9a84c]/15 text-[#a8882e] px-4 py-1.5 rounded-full text-sm font-semibold mb-4">
-            <Trophy size={14} />
-            {t.badge}
-          </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0f2540] mb-4">
-            {t.h2Part1}{' '}
-            <span className="text-gradient-gold">{t.h2Highlight}</span>
-          </h2>
-          <p className="text-gray-500 text-lg max-w-xl mx-auto">
-            {t.sub}
-          </p>
-        </motion.div>
+    <section id="why" className="bg-[#F8FAF8]">
+      <div className="section-shell">
+        <div className="text-center mb-12">
+          <span className="section-eyebrow mb-4">{t.eyebrow}</span>
+          <h2 className="section-title mb-3">{t.title}</h2>
+          <p className="section-lead mx-auto">{t.lead}</p>
+        </div>
 
-        {/* Table */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.55 }}
-          className="bg-white rounded-3xl overflow-hidden card-shadow-lg border border-gray-100"
-        >
-          {/* Table header */}
-          <div className="grid grid-cols-[1fr_120px_120px] sm:grid-cols-[1fr_140px_140px] bg-[#0f2540] text-white">
-            <div className="px-5 py-4 font-semibold text-white/70 text-sm">{t.colFeature}</div>
-            <div className="px-3 py-4 text-center">
-              <div className="flex flex-col items-center gap-1">
-                <div className="w-8 h-8 rounded-full bg-gold-gradient flex items-center justify-center">
-                  <Trophy size={14} className="text-white" />
-                </div>
-                <span className="font-extrabold text-[#e2c276] text-sm sm:text-base">Easy Laundry</span>
-              </div>
-            </div>
-            <div className="px-3 py-4 text-center">
-              <div className="flex flex-col items-center gap-1">
-                <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center">
-                  <span className="text-white/50 text-sm">?</span>
-                </div>
-                <span className="font-bold text-white/50 text-sm sm:text-base">{t.colOthers}</span>
-              </div>
-            </div>
-          </div>
+        {/* Obsidian Comparison Table Card */}
+        <div className="obsidian-surface text-white rounded-3xl p-6 sm:p-9 mb-10 border border-white/10 shadow-xl overflow-x-auto">
+          <h3 className="font-display font-bold text-center text-xl sm:text-2xl text-white mb-7">
+            {t.tableTitle}
+          </h3>
 
-          {/* Rows */}
-          {t.features.map((feature, i) => (
-            <motion.div
-              key={feature}
-              initial={{ opacity: 0, x: -10 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.04, duration: 0.3 }}
-              className={`grid grid-cols-[1fr_120px_120px] sm:grid-cols-[1fr_140px_140px] items-center border-b border-gray-50 last:border-0 ${
-                i % 2 === 0 ? 'bg-white' : 'bg-[#fafafa]'
-              }`}
-            >
-              <div className="px-5 py-3.5 text-sm font-medium text-gray-700">{feature}</div>
-              <div className="px-3 py-3.5 text-center">
-                <CellIcon value={COMPARISON_VALUES[i].us} />
+          <table className="w-full border-collapse min-w-[520px] text-sm sm:text-[0.95rem]">
+            <thead>
+              <tr className="border-b border-white/12">
+                <th className="py-3.5 px-4 text-start font-semibold text-white/65 uppercase text-xs tracking-wider">
+                  {t.colFeature}
+                </th>
+                <th className="py-3.5 px-4 text-center font-bold text-[#E8CE88] uppercase text-xs tracking-wider">
+                  {t.colUs}
+                </th>
+                <th className="py-3.5 px-4 text-center font-semibold text-white/55 uppercase text-xs tracking-wider">
+                  {t.colOthers}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {t.rows.map((row) => (
+                <tr
+                  key={row.feature}
+                  className="border-b border-white/8 last:border-b-0 hover:bg-white/[0.03] transition-colors"
+                >
+                  <td className="py-4 px-4 font-semibold text-white">{row.feature}</td>
+                  <td className="py-4 px-4 text-center">
+                    <span className="inline-flex items-center gap-1.5 font-semibold text-[#4ADE80]">
+                      <Check size={15} strokeWidth={2.8} />
+                      {row.us}
+                    </span>
+                  </td>
+                  <td className="py-4 px-4 text-center">
+                    <span className="inline-flex items-center gap-1.5 font-medium text-[#FCA5A5]/90">
+                      <X size={15} strokeWidth={2.5} />
+                      {row.others}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        {/* 6-Card Feature Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {t.features.map(({ icon: Icon, title, desc }) => (
+            <div key={title} className="modern-card rounded-3xl p-6">
+              <div className="w-11 h-11 rounded-2xl bg-[#E8F5EC] text-[#114232] flex items-center justify-center mb-4">
+                <Icon size={20} />
               </div>
-              <div className="px-3 py-3.5 text-center">
-                <CellIcon value={COMPARISON_VALUES[i].others} />
-              </div>
-            </motion.div>
+              <h3 className="font-bold text-lg text-[#0D1F17] mb-2">{title}</h3>
+              <p className="text-[#4A5D54] text-sm leading-relaxed m-0">{desc}</p>
+            </div>
           ))}
-
-          {/* Footer CTA */}
-          <div className="p-6 text-center relative overflow-hidden">
-            <div
-              className="absolute inset-0 bg-cover bg-center"
-              style={{ backgroundImage: `url(${serviceBanner})` }}
-            />
-            <div className="absolute inset-0 bg-[#0f2540]/75" />
-            <div className="relative z-10">
-              <p className="text-white/80 text-sm mb-4">
-                {t.ctaSub}
-              </p>
-              <WhatsAppButton isGeneral label={t.ctaBtn} size="md" />
-            </div>
-          </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   )

@@ -1,181 +1,167 @@
-import { motion } from 'framer-motion'
-import { Clock, ArrowDown } from 'lucide-react'
+import { Sparkles, Clock, Truck, ShieldCheck, Star, ArrowRight } from 'lucide-react'
 import WhatsAppButton from './WhatsAppButton'
 import { useLang } from '../context/LanguageContext'
-import translations from '../i18n/translations'
 import heroBg from '../assets/hero-banner-2.jpeg'
-import fastPickupIcon from '../assets/fast-pickup.png'
-import ihramCareIcon from '../assets/ihram-care.png'
-import hotelDeliveryIcon from '../assets/hotel-delivery.png'
-import available247Icon from '../assets/24-7-available-icon.png'
-import whatsappOrderIcon from '../assets/whatsapp-order-icon.png'
 
-const SERVICE_ICONS = [fastPickupIcon, ihramCareIcon, hotelDeliveryIcon, available247Icon, whatsappOrderIcon]
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: (i) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.12, duration: 0.55, ease: 'easeOut' },
-  }),
+const COPY = {
+  en: {
+    pill: 'Afrin Laundry • Premium 24/7 Makkah Care',
+    h1Start: 'Fresh, Pristine Laundry',
+    h1Accent: 'Delivered to Your Hotel.',
+    sub: 'Superior textile care designed for Hajj & Umrah pilgrims and Makkah residents. Free doorstep pickup in 15 minutes — day or night.',
+    ctaPrimary: 'Book Free Pickup on WhatsApp',
+    ctaSecondary: 'Explore Services',
+    trustTitle: 'Trusted by 12,000+ satisfied pilgrims',
+    trustQuote:
+      '“Exceptional care and speed! Collected from our hotel lobby and returned perfectly folded within hours.”',
+    stats: [
+      { icon: Clock, value: '24/7', label: 'Always Open' },
+      { icon: Truck, value: '15 Min', label: 'Rapid Pickup' },
+      { icon: ShieldCheck, value: 'FREE', label: 'Pickup & Delivery' },
+    ],
+    floatingBadgeTitle: '100% Fragrance-Free',
+    floatingBadgeSub: 'Sacred Ihram Specialist',
+  },
+  ar: {
+    pill: 'مغسلة عفرين • خدمة فاخرة في مكة 24/7',
+    h1Start: 'ملابس نظيفة ومنعشة',
+    h1Accent: 'تصلك حتى باب فندقك.',
+    sub: 'عناية فائقة بالأقمشة مصممة لضيوف الرحمن وسكان مكة المكرمة. استلام مجاني خلال 15 دقيقة ليلاً ونهاراً.',
+    ctaPrimary: 'احجز الاستلام المجاني عبر واتساب',
+    ctaSecondary: 'استعرض الخدمات',
+    trustTitle: 'موثوق من أكثر من 12,000 حاج ومعتمر',
+    trustQuote:
+      '«عناية استثنائية وسرعة مذهلة! تم استلام الملابس من الفندق وإعادتها مطوية ونظيفة خلال ساعات.»',
+    stats: [
+      { icon: Clock, value: '24/7', label: 'مفتوح دائماً' },
+      { icon: Truck, value: '15 دقيقة', label: 'استلام سريع' },
+      { icon: ShieldCheck, value: 'مجاني', label: 'الاستلام والتوصيل' },
+    ],
+    floatingBadgeTitle: 'خالي من العطور 100%',
+    floatingBadgeSub: 'عناية متخصصة بالإحرام',
+  },
 }
 
 export default function Hero() {
   const { lang } = useLang()
-  const t = translations[lang].hero
+  const t = COPY[lang] || COPY.en
 
   return (
-    <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden">
-      {/* Background image */}
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: `url(${heroBg})` }}
-      />
-      {/* Dark overlay for readability */}
-      <div className="absolute inset-0 bg-[#0f2540]/35" />
-      {/* Decorative background elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-32 -right-32 w-[600px] h-[600px] rounded-full bg-[#2d5a8e]/20 blur-3xl" />
-        <div className="absolute -bottom-32 -left-32 w-[500px] h-[500px] rounded-full bg-[#c9a84c]/10 blur-3xl" />
-        {/* Grid pattern */}
-        <div
-          className="absolute inset-0 opacity-[0.03]"
-          style={{
-            backgroundImage: `linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)`,
-            backgroundSize: '50px 50px',
-          }}
-        />
-      </div>
+    <section id="top" className="obsidian-surface text-white relative overflow-hidden">
+      <div className="page-wrap py-14 sm:py-20 lg:py-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Copy Column */}
+          <div className="lg:col-span-7 text-center lg:text-start">
+            <div className="eyebrow-pill-dark mb-6">
+              <Sparkles size={14} className="text-[#E5C170]" />
+              <span>{t.pill}</span>
+            </div>
 
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-24 pb-16">
-        {/* Badge */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="inline-flex items-center gap-2 bg-[#c9a84c]/20 border border-[#c9a84c]/40 text-[#e2c276] px-4 py-2 rounded-full text-sm font-semibold mb-8 backdrop-blur-sm"
-        >
-          <span className="w-2 h-2 rounded-full bg-[#25D366] animate-pulse inline-block" />
-          {t.badge}
-        </motion.div>
-
-        {/* Headline */}
-        <motion.h1
-          custom={1}
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          className="text-4xl sm:text-5xl lg:text-7xl font-extrabold text-white leading-tight mb-6 tracking-tight"
-        >
-          {t.h1Line1}
-          <br />
-          <span className="text-gradient-gold">{t.h1Line2}</span>
-        </motion.h1>
-
-        {/* Sub-headline */}
-        <motion.p
-          custom={2}
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          className="text-white/75 text-lg sm:text-xl lg:text-2xl max-w-2xl mx-auto mb-4 leading-relaxed"
-        >
-          {t.sub}{' '}
-          <span className="text-[#e2c276] font-semibold">{t.subHighlight}</span>
-          {t.subSuffix}
-        </motion.p>
-
-        {/* 15-min guarantee callout */}
-        <motion.div
-          custom={3}
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          className="inline-flex items-center gap-2 bg-[#25D366]/20 border border-[#25D366]/40 text-[#4ade80] px-5 py-2.5 rounded-full text-base font-bold mb-10"
-        >
-          <Clock size={18} className="text-[#4ade80]" />
-          {t.guarantee}
-        </motion.div>
-
-        {/* CTA Buttons */}
-        <motion.div
-          custom={4}
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14"
-        >
-          <WhatsAppButton
-            isGeneral
-            label={t.btnOrder}
-            size="lg"
-            className="w-full sm:w-auto whatsapp-glow"
-          />
-          <motion.a
-            href="#pricing"
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.97 }}
-            className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full border-2 border-white/30 text-white font-semibold text-lg hover:border-[#c9a84c] hover:text-[#e2c276] transition-all duration-200 no-underline w-full sm:w-auto"
-          >
-            {t.btnPricing}
-          </motion.a>
-        </motion.div>
-
-        {/* Service icons strip */}
-        <motion.div
-          custom={5}
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          className="flex flex-wrap items-center justify-center gap-5 sm:gap-8"
-        >
-          {SERVICE_ICONS.map((icon, i) => (
-            <motion.div
-              key={i}
-              whileHover={{ scale: 1.1 }}
-              className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white backdrop-blur-md border border-white/25 flex items-center justify-center p-2"
+            <h1
+              className="font-display font-bold text-white leading-[1.09] tracking-[-0.02em] mb-5"
+              style={{ fontSize: 'clamp(2.25rem, 5vw, 3.65rem)' }}
             >
-              <img src={icon} alt="" className="w-full h-full object-contain" />
-            </motion.div>
-          ))}
-        </motion.div>
+              {t.h1Start}{' '}
+              <span className="text-[#E5C170] block sm:inline">{t.h1Accent}</span>
+            </h1>
 
-        {/* Scroll cue */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.5, duration: 0.5 }}
-          className="mt-16 flex justify-center"
-        >
-          <a href="#services" className="flex flex-col items-center gap-2 text-white hover:text-white transition-colors no-underline group">
-            <span className="text-xs font-medium tracking-widest uppercase">{t.explore}</span>
-            <motion.div
-              animate={{ y: [0, 6, 0] }}
-              transition={{ repeat: Infinity, duration: 1.5, ease: 'easeInOut' }}
+            <p className="text-white/78 text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8">
+              {t.sub}
+            </p>
+
+            {/* Dual CTAs */}
+            <div className="flex flex-col sm:flex-row items-center lg:items-start justify-center lg:justify-start gap-3.5 mb-8">
+              <WhatsAppButton
+                isGeneral
+                label={t.ctaPrimary}
+                size="lg"
+                variant="gold"
+                className="w-full sm:w-auto"
+              />
+              <a
+                href="#services"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white/[0.08] hover:bg-white/[0.15] border border-white/15 text-white font-semibold text-base transition no-underline"
+              >
+                <span>{t.ctaSecondary}</span>
+                <ArrowRight size={17} />
+              </a>
+            </div>
+
+            {/* Trust Quote */}
+            <div className="bg-white/[0.06] border border-white/10 rounded-2xl p-5 max-w-xl mx-auto lg:mx-0 text-start">
+              <div className="flex items-center gap-2 mb-1.5">
+                <div className="flex items-center text-[#E5C170]">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} size={14} fill="currentColor" />
+                  ))}
+                </div>
+                <span className="text-xs sm:text-sm font-bold text-[#E5C170]">
+                  {t.trustTitle}
+                </span>
+              </div>
+              <p className="text-white/80 italic text-sm leading-relaxed m-0">
+                {t.trustQuote}
+              </p>
+            </div>
+          </div>
+
+          {/* Right Framed Visual Column */}
+          <div className="lg:col-span-5">
+            <div className="relative rounded-3xl overflow-hidden border border-[#E5C170]/25 shadow-2xl bg-[#07241C]">
+              <div className="aspect-[4/3] lg:aspect-[4/4.4] w-full overflow-hidden">
+                <img
+                  src={heroBg}
+                  alt="Afrin Laundry Makkah near Masjid Al-Haram"
+                  className="w-full h-full object-cover object-center"
+                />
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      'linear-gradient(180deg, rgba(7,36,28,0.08) 0%, rgba(7,36,28,0.72) 100%)',
+                  }}
+                />
+              </div>
+
+              <div className="absolute bottom-4 inset-x-4 bg-[#07241C]/88 backdrop-blur-md border border-[#E5C170]/25 rounded-2xl p-4 flex items-center gap-3.5">
+                <div className="w-11 h-11 rounded-xl bg-[#C89D46]/20 border border-[#E5C170]/40 flex items-center justify-center shrink-0">
+                  <ShieldCheck size={22} className="text-[#E5C170]" />
+                </div>
+                <div>
+                  <div className="text-white font-bold text-sm leading-tight">
+                    {t.floatingBadgeTitle}
+                  </div>
+                  <div className="text-white/70 text-xs mt-0.5">
+                    {t.floatingBadgeSub}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom 3-Column Metrics Bar */}
+        <div className="mt-12 pt-8 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          {t.stats.map(({ icon: Icon, value, label }) => (
+            <div
+              key={value}
+              className="flex items-center gap-4 bg-white/[0.05] border border-white/10 rounded-2xl px-5 py-4"
             >
-              <ArrowDown size={18} />
-            </motion.div>
-          </a>
-        </motion.div>
-      </div>
-
-      {/* Stat strip */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.8, duration: 0.5 }}
-        className="relative z-10 w-full border-t border-white/10 bg-white/5 backdrop-blur-sm"
-      >
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-5 grid grid-cols-3 divide-x divide-white/10">
-          {t.stats.map(({ value, label }) => (
-            <div key={label} className="flex flex-col items-center px-4">
-              <span className="text-[#e2c276] text-2xl sm:text-3xl font-extrabold">{value}</span>
-              <span className="text-white/60 text-xs sm:text-sm mt-1 font-medium text-center">{label}</span>
+              <div className="w-11 h-11 rounded-xl bg-[#C89D46]/18 border border-[#E5C170]/35 flex items-center justify-center shrink-0">
+                <Icon size={20} className="text-[#E5C170]" />
+              </div>
+              <div>
+                <div className="font-display font-bold text-xl text-white leading-tight">
+                  {value}
+                </div>
+                <div className="text-white/65 text-xs font-medium mt-0.5">
+                  {label}
+                </div>
+              </div>
             </div>
           ))}
         </div>
-      </motion.div>
+      </div>
     </section>
   )
 }
