@@ -1,4 +1,4 @@
-import { MessageSquareText, Truck, Sparkles, PackageCheck } from 'lucide-react'
+import { MessageSquareText, Truck, Droplets, PackageCheck } from 'lucide-react'
 import WhatsAppButton from './WhatsAppButton'
 import { Reveal, StaggerGrid, StaggerItem } from './MotionPrimitives'
 import { useLang } from '../context/LanguageContext'
@@ -23,7 +23,7 @@ const COPY = {
       },
       {
         num: '03',
-        icon: Sparkles,
+        icon: Droplets,
         title: 'Expert Garment Treatment',
         desc: 'Every item receives fabric-specific washing, fragrance-free Ihram care, or precision steam pressing.',
       },
@@ -57,7 +57,7 @@ const COPY = {
       },
       {
         num: '03',
-        icon: Sparkles,
+        icon: Droplets,
         title: 'معالجة احترافية للملابس',
         desc: 'تحصل كل قطعة على العناية المناسبة لنوع قماشها مع منظفات فاخرة أو خالية من العطور للإحرام.',
       },

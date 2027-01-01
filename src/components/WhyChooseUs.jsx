@@ -1,4 +1,4 @@
-import { Sparkles, Clock, ShieldCheck, CheckCircle2 } from 'lucide-react'
+import { Shirt, Clock, ShieldCheck, CheckCircle2 } from 'lucide-react'
 import { Reveal, StaggerGrid, StaggerItem } from './MotionPrimitives'
 import { useLang } from '../context/LanguageContext'
 
@@ -9,7 +9,7 @@ const COPY = {
     sub: 'Every detail is engineered around hygiene, speed, and luxury hospitality care in Makkah.',
     cards: [
       {
-        icon: Sparkles,
+        icon: Shirt,
         title: 'Your Laundry, Done Right',
         points: [
           'Individual wash cycle for every customer',
@@ -46,7 +46,7 @@ const COPY = {
     sub: 'كل تفصيل مصمم حول النظافة الفائقة والسرعة ومعايير الضيافة الراقية في مكة.',
     cards: [
       {
-        icon: Sparkles,
+        icon: Shirt,
         title: 'غسيلك بأعلى معايير الدقة',
         points: [
           'دورة غسيل منفصلة تماماً لكل عميل',

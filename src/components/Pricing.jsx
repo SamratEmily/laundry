@@ -1,4 +1,4 @@
-import { Shirt, Star, Crown, CheckCircle2, Sparkles } from 'lucide-react'
+import { Shirt, Star, Crown, CheckCircle2 } from 'lucide-react'
 import WhatsAppButton from './WhatsAppButton'
 import { Reveal, StaggerGrid, StaggerItem } from './MotionPrimitives'
 import { useLang } from '../context/LanguageContext'
@@ -309,7 +309,7 @@ export default function Pricing() {
         <Reveal className="bg-[#F2EFE7]/85 border border-[#0B3B2E]/10 rounded-[28px] p-6 sm:p-9">
           <div className="text-center max-w-xl mx-auto mb-8">
             <div className="inline-flex items-center gap-1.5 text-xs font-bold tracking-[0.16em] uppercase text-[#C89D46] mb-2">
-              <Sparkles size={13} />
+              <Shirt size={13} />
               <span>Hajj &amp; Umrah Essentials</span>
             </div>
             <h3 className="font-display font-bold text-2xl sm:text-3xl text-[#0B3B2E] mb-1.5">

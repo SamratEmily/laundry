@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { motion as Motion, AnimatePresence } from 'framer-motion'
-import { ArrowUpRight, ShieldCheck, Clock, Star, Sparkles, MapPin } from 'lucide-react'
+import { ArrowUpRight, ShieldCheck, Clock, Star, MapPin } from 'lucide-react'
 import WhatsAppButton from './WhatsAppButton'
 import { useLang } from '../context/LanguageContext'
 import heroImg1 from '../assets/afrin-laundry-team.jpg'
@@ -162,7 +162,7 @@ export default function Hero() {
           <div className="relative z-10 px-5 pt-7 pb-6 sm:px-10 md:px-14 md:pt-14 max-w-3xl">
             {/* Eyebrow Pill */}
             <div className="eyebrow-pill-dark mb-5 text-[0.66rem] sm:text-[0.72rem]">
-              <Sparkles size={13} className="shrink-0" />
+              <ShieldCheck size={13} className="shrink-0" />
               <span>{t.pill}</span>
             </div>
 
