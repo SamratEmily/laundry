@@ -127,9 +127,9 @@ export default function Footer() {
   }
 
   return (
-    <footer id="contact" className="pt-6 pb-8">
+    <footer id="contact" className="pt-6 pb-24 sm:pb-8">
       <div className="page-wrap">
-        <div className="emerald-gradient text-white rounded-[32px] md:rounded-[40px] p-6 sm:p-10 md:p-14 shadow-2xl shadow-[#0B3B2E]/25 overflow-hidden relative">
+        <div className="emerald-gradient text-white rounded-[26px] sm:rounded-[32px] md:rounded-[40px] p-5 sm:p-10 md:p-14 shadow-2xl shadow-[#0B3B2E]/25 overflow-hidden relative">
           <div
             className="pointer-events-none absolute -top-28 -start-28 w-96 h-96 rounded-full opacity-18 blur-3xl"
             style={{ background: 'radial-gradient(circle, #E5C170 0%, transparent 70%)' }}
@@ -232,7 +232,7 @@ export default function Footer() {
                     {t.calloutDesc}
                   </p>
 
-                  <div className="rounded-2xl bg-white/[0.08] border border-[#E5C170]/30 p-4 mb-6 flex items-center gap-4">
+                  <div className="rounded-2xl bg-white/[0.08] border border-[#E5C170]/30 p-4 mb-6 flex flex-col sm:flex-row items-center text-center sm:text-start gap-4">
                     <div className="bg-white p-2 rounded-xl shadow-md shrink-0 ring-2 ring-[#E5C170]/50">
                       <img
                         src={qrCodeImg}

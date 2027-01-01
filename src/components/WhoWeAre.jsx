@@ -73,10 +73,10 @@ export default function WhoWeAre() {
               {t.title}
             </h2>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
               <a
                 href={`tel:+${WHATSAPP_NUMBER}`}
-                className="group inline-flex items-center gap-2.5 bg-[#0B3B2E] hover:bg-[#125442] text-white font-semibold text-sm py-3 px-5 rounded-full shadow-md shadow-[#0B3B2E]/15 transition no-underline"
+                className="group inline-flex items-center justify-center gap-2.5 bg-[#0B3B2E] hover:bg-[#125442] text-white font-semibold text-sm py-3 px-5 rounded-full shadow-md shadow-[#0B3B2E]/15 transition no-underline w-full sm:w-auto"
               >
                 <Phone size={15} className="text-[#E5C170] shrink-0" />
                 <span>{t.callPrefix}</span>
@@ -90,6 +90,7 @@ export default function WhoWeAre() {
                 label={t.scheduleBtn}
                 size="md"
                 variant="ivory"
+                className="w-full sm:w-auto"
               />
             </div>
           </Reveal>
@@ -106,7 +107,7 @@ export default function WhoWeAre() {
                       key={tab.num}
                       type="button"
                       onClick={() => setActive(idx)}
-                      className={`inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full text-sm font-bold transition-all cursor-pointer border ${
+                      className={`inline-flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer border ${
                         isSelected
                           ? 'bg-[#0B3B2E] text-white border-[#0B3B2E] shadow-md'
                           : 'bg-[#FAF9F5] text-[#4E635A] border-[#0B3B2E]/10 hover:border-[#C89D46]'

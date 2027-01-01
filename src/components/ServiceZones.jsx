@@ -181,7 +181,7 @@ export default function ServiceZones() {
       <div className="page-wrap space-y-14">
         {/* Split Photo + Warm Gold Card */}
         <StaggerGrid className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch" stagger={0.1}>
-          <StaggerItem className="lg:col-span-6 rounded-[28px] overflow-hidden bg-[#0B3B2E] min-h-[320px] shadow-xl ring-1 ring-[#C89D46]/25">
+          <StaggerItem className="lg:col-span-6 rounded-[24px] sm:rounded-[28px] overflow-hidden bg-[#0B3B2E] min-h-[240px] sm:min-h-[320px] shadow-xl ring-1 ring-[#C89D46]/25">
             <img
               src={afrinTeamImg}
               alt="Afrin Laundry Makkah Team & Service"
@@ -233,9 +233,9 @@ export default function ServiceZones() {
             {t.zones.map((z) => (
               <StaggerItem
                 key={z.name}
-                className={`relative luxury-card rounded-[24px] p-6 flex flex-col justify-between ${
+                className={`relative luxury-card rounded-[24px] p-5 sm:p-6 flex flex-col justify-between ${
                   z.featured
-                    ? 'border-[#C89D46]/65 ring-1 ring-[#C89D46]/25'
+                    ? 'border-[#C89D46]/65 ring-1 ring-[#C89D46]/25 mt-2 sm:mt-0'
                     : ''
                 }`}
               >

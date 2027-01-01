@@ -18,9 +18,9 @@ export default function FloatingWhatsApp() {
       transition={{ delay: 0.6, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
       whileHover={{ scale: 1.07 }}
       whileTap={{ scale: 0.94 }}
-      className="fixed end-5 bottom-5 z-50 w-15 h-15 rounded-full bg-[#25D366] text-white flex items-center justify-center whatsapp-glow no-underline shadow-xl"
+      className="fixed end-4 bottom-4 sm:end-5 sm:bottom-5 z-50 w-14 h-14 sm:w-15 sm:h-15 rounded-full bg-[#25D366] text-white flex items-center justify-center whatsapp-glow no-underline shadow-xl"
     >
-      <MessageCircle size={30} strokeWidth={2.2} />
+      <MessageCircle size={27} strokeWidth={2.2} />
     </Motion.a>
   )
 }

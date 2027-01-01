@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { motion as Motion, AnimatePresence } from 'framer-motion'
-import { ArrowUpRight, ShieldCheck, Clock, Star, Sparkles } from 'lucide-react'
+import { ArrowUpRight, ShieldCheck, Clock, Star, Sparkles, MapPin } from 'lucide-react'
 import WhatsAppButton from './WhatsAppButton'
 import { useLang } from '../context/LanguageContext'
 import heroImg1 from '../assets/afrin-laundry-team.jpg'
@@ -17,6 +17,7 @@ const COPY = {
       { icon: Clock, text: '15-Min Pickup' },
       { icon: ShieldCheck, text: 'Separate Hygienic Wash' },
       { icon: Star, text: '4.9★ Rated (12,000+ Pilgrims)' },
+      { icon: MapPin, text: 'Ibrahim Al Khalil Rd, Makkah', href: '#locations' },
     ],
     slides: [
       {
@@ -61,6 +62,7 @@ const COPY = {
       { icon: Clock, text: 'استلام خلال 15 دقيقة' },
       { icon: ShieldCheck, text: 'غسيل منفصل وصحي' },
       { icon: Star, text: 'تقييم 4.9★ (+12,000 حاج)' },
+      { icon: MapPin, text: 'طريق إبراهيم الخليل، مكة', href: '#locations' },
     ],
     slides: [
       {
@@ -121,7 +123,7 @@ export default function Hero() {
         <div
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
-          className="relative rounded-[28px] md:rounded-[36px] overflow-hidden bg-[#072A20] min-h-[580px] md:min-h-[650px] flex flex-col justify-between shadow-2xl shadow-[#0B3B2E]/20"
+          className="relative rounded-[24px] md:rounded-[36px] overflow-hidden bg-[#072A20] min-h-[540px] md:min-h-[650px] flex flex-col justify-between shadow-2xl shadow-[#0B3B2E]/20"
         >
           {/* Animated Background Image */}
           <AnimatePresence mode="wait">
@@ -157,10 +159,10 @@ export default function Hero() {
           </AnimatePresence>
 
           {/* Top Content Area */}
-          <div className="relative z-10 px-6 pt-10 pb-8 sm:px-10 md:px-14 md:pt-14 max-w-3xl">
+          <div className="relative z-10 px-5 pt-7 pb-6 sm:px-10 md:px-14 md:pt-14 max-w-3xl">
             {/* Eyebrow Pill */}
-            <div className="eyebrow-pill-dark mb-6">
-              <Sparkles size={13} />
+            <div className="eyebrow-pill-dark mb-5 text-[0.66rem] sm:text-[0.72rem]">
+              <Sparkles size={13} className="shrink-0" />
               <span>{t.pill}</span>
             </div>
 
@@ -188,22 +190,23 @@ export default function Hero() {
             </AnimatePresence>
 
             {/* Dual Pill CTAs */}
-            <div className="flex flex-wrap items-center gap-3.5 mb-8">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 mb-7">
               <a
                 href="#services"
-                className="group inline-flex items-center justify-between gap-3.5 bg-[#C89D46] hover:bg-[#B88D38] text-[#07241C] font-semibold text-base py-3 ps-6 pe-3 rounded-full shadow-lg shadow-[#C89D46]/25 transition-all no-underline"
+                className="group inline-flex items-center justify-between gap-3.5 bg-[#C89D46] hover:bg-[#B88D38] text-[#07241C] font-semibold text-sm sm:text-base py-2.5 sm:py-3 ps-5 sm:ps-6 pe-2.5 sm:pe-3 rounded-full shadow-lg shadow-[#C89D46]/25 transition-all no-underline w-full sm:w-auto"
               >
                 <span>{t.btnServices}</span>
-                <span className="w-9 h-9 rounded-full bg-[#0B3B2E] text-[#E5C170] inline-flex items-center justify-center transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                  <ArrowUpRight size={17} strokeWidth={2.3} />
+                <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#0B3B2E] text-[#E5C170] inline-flex items-center justify-center shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  <ArrowUpRight size={16} strokeWidth={2.3} />
                 </span>
               </a>
 
               <WhatsAppButton
                 isGeneral
                 label={t.btnPickup}
-                size="lg"
+                size="md"
                 variant="glass"
+                className="w-full sm:w-auto"
               />
             </div>
 
@@ -211,6 +214,18 @@ export default function Hero() {
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 text-xs sm:text-sm text-white/80 font-medium">
               {t.trustBadges.map((b) => {
                 const Icon = b.icon
+                if (b.href) {
+                  return (
+                    <a
+                      key={b.text}
+                      href={b.href}
+                      className="inline-flex items-center gap-2 text-[#E5C170] hover:text-white underline underline-offset-4 decoration-[#E5C170]/50 transition-colors"
+                    >
+                      <Icon size={15} className="text-[#E5C170] shrink-0" />
+                      <span>{b.text}</span>
+                    </a>
+                  )
+                }
                 return (
                   <div key={b.text} className="inline-flex items-center gap-2">
                     <Icon size={15} className="text-[#E5C170] shrink-0" />
@@ -222,8 +237,8 @@ export default function Hero() {
           </div>
 
           {/* Bottom Interactive 4-Tab Frosted Bar */}
-          <div className="relative z-10 px-4 pb-5 sm:px-8 md:px-14 md:pb-8">
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+          <div className="relative z-10 px-4 pb-4 sm:px-8 md:px-14 md:pb-8">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3">
               {t.slides.map((slide, idx) => {
                 const isSelected = idx === active
                 return (
@@ -231,7 +246,7 @@ export default function Hero() {
                     key={slide.tab}
                     type="button"
                     onClick={() => setActive(idx)}
-                    className={`text-start px-4 py-3.5 rounded-2xl backdrop-blur-md transition-all duration-200 cursor-pointer border ${
+                    className={`text-start px-3 py-2.5 sm:px-4 sm:py-3.5 rounded-xl sm:rounded-2xl backdrop-blur-md transition-all duration-200 cursor-pointer border ${
                       isSelected
                         ? 'bg-white/18 border-[#E5C170]/70 text-white shadow-lg'
                         : 'bg-white/8 hover:bg-white/14 border-white/12 text-white/75'

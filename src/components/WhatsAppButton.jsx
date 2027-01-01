@@ -81,7 +81,7 @@ export default function WhatsAppButton({
       rel="noopener noreferrer"
       className={`
         group inline-flex items-center justify-between font-semibold rounded-full
-        transition-all duration-200 cursor-pointer no-underline whitespace-nowrap
+        transition-all duration-200 cursor-pointer no-underline whitespace-normal sm:whitespace-nowrap text-start
         ${sizeClasses[size]}
         ${v.btn}
         ${className}

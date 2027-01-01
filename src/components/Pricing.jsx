@@ -208,9 +208,9 @@ export default function Pricing() {
             return (
               <StaggerItem
                 key={pkg.name}
-                className={`relative rounded-[28px] p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 ${
+                className={`relative rounded-[28px] p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 ${
                   pkg.featured
-                    ? 'emerald-gradient text-white shadow-2xl shadow-[#0B3B2E]/25 ring-2 ring-[#C89D46]/65 lg:-translate-y-2'
+                    ? 'emerald-gradient text-white shadow-2xl shadow-[#0B3B2E]/25 ring-2 ring-[#C89D46]/65 mt-2 lg:mt-0 lg:-translate-y-2'
                     : 'luxury-card text-[#0E1B16]'
                 }`}
               >
