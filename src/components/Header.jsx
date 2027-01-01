@@ -1,7 +1,8 @@
 import { useState, useRef, useEffect } from 'react'
 import { AnimatePresence, motion as Motion } from 'framer-motion'
-import { ChevronDown, Globe, Menu, X, ArrowUpRight, Phone } from 'lucide-react'
+import { ChevronDown, Globe, Menu, X, ArrowUpRight, Phone, Download, Share } from 'lucide-react'
 import { useLang } from '../context/LanguageContext'
+import { usePwaInstall } from '../hooks/usePwaInstall'
 import WhatsAppButton, { PHONE_DISPLAY, WHATSAPP_NUMBER } from './WhatsAppButton'
 import logoIcon from '../assets/afrin-logo.png'
 
@@ -17,6 +18,11 @@ const COPY = {
     reviews: 'Reviews',
     contact: 'Contact',
     cta: 'Schedule A Pickup',
+    installApp: 'Install App',
+    installModalTitle: 'Install Afrin Laundry App',
+    installIosStep: 'Tap the Share button in Safari, then choose "Add to Home Screen".',
+    installOtherStep: 'Click the install icon in your browser address bar, or open the browser menu and select "Install Afrin Laundry".',
+    close: 'Got it',
     allServices: 'All Services',
     serviceList: [
       { label: 'Dry Cleaning', href: '#services' },
@@ -38,6 +44,11 @@ const COPY = {
     reviews: 'آراء العملاء',
     contact: 'تواصل معنا',
     cta: 'احجز استلاماً',
+    installApp: 'تثبيت التطبيق',
+    installModalTitle: 'تثبيت تطبيق مغسلة عفرين',
+    installIosStep: 'اضغط على زر المشاركة في متصفح سفاري ثم اختر «إضافة إلى الشاشة الرئيسية».',
+    installOtherStep: 'اضغط على أيقونة التثبيت في شريط العنوان أو افتح قائمة المتصفح واختر «تثبيت التطبيق».',
+    close: 'حسناً',
     allServices: 'جميع الخدمات',
     serviceList: [
       { label: 'التنظيف الجاف', href: '#services' },
@@ -55,8 +66,17 @@ export default function Header() {
   const t = COPY[lang] || COPY.en
   const [dropdownOpen, setDropdownOpen] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [installGuideOpen, setInstallGuideOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const dropdownRef = useRef(null)
+  const { installed, isIos, promptInstall } = usePwaInstall()
+
+  const handleInstallClick = async () => {
+    const res = await promptInstall()
+    if (!res.supported) {
+      setInstallGuideOpen(true)
+    }
+  }
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 18)
@@ -196,7 +216,19 @@ export default function Header() {
           </a>
         </nav>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2 sm:gap-2.5">
+          {!installed && (
+            <button
+              type="button"
+              onClick={handleInstallClick}
+              className="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#FBF5E6] border border-[#C89D46]/45 text-[#0B3B2E] hover:bg-[#C89D46] hover:text-[#07241C] text-xs font-bold transition cursor-pointer"
+              aria-label={t.installApp}
+            >
+              <Download size={13} />
+              <span>{t.installApp}</span>
+            </button>
+          )}
+
           <button
             type="button"
             onClick={() => setLang(lang === 'en' ? 'ar' : 'en')}
@@ -259,6 +291,19 @@ export default function Header() {
               </div>
 
               <div className="pt-2 border-t border-[#0B3B2E]/10 flex flex-col gap-2.5">
+                {!installed && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileOpen(false)
+                      handleInstallClick()
+                    }}
+                    className="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-full bg-[#FBF5E6] border border-[#C89D46]/50 text-[#0B3B2E] text-sm font-bold cursor-pointer"
+                  >
+                    <Download size={15} className="text-[#C89D46]" />
+                    <span>{t.installApp}</span>
+                  </button>
+                )}
                 <WhatsAppButton
                   isGeneral
                   label={t.cta}
@@ -276,6 +321,47 @@ export default function Header() {
                 </a>
               </div>
             </div>
+          </Motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Install Guide Modal (for Safari / browsers without native prompt) */}
+      <AnimatePresence>
+        {installGuideOpen && (
+          <Motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setInstallGuideOpen(false)}
+            className="fixed inset-0 z-[70] bg-black/50 backdrop-blur-xs flex items-center justify-center p-5"
+          >
+            <Motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 12 }}
+              onClick={(e) => e.stopPropagation()}
+              className="bg-white rounded-[26px] p-6 sm:p-7 max-w-sm w-full shadow-2xl border border-[#0B3B2E]/12 text-center"
+            >
+              <img
+                src={logoIcon}
+                alt="Afrin Laundry"
+                className="w-16 h-16 rounded-2xl mx-auto mb-4 shadow-md ring-2 ring-[#C89D46]/45"
+              />
+              <h3 className="font-display font-bold text-2xl text-[#0B3B2E] mb-2">
+                {t.installModalTitle}
+              </h3>
+              <p className="text-[#4E635A] text-sm leading-relaxed mb-6 flex items-center justify-center gap-1.5">
+                {isIos && <Share size={15} className="text-[#C89D46] shrink-0" />}
+                <span>{isIos ? t.installIosStep : t.installOtherStep}</span>
+              </p>
+              <button
+                type="button"
+                onClick={() => setInstallGuideOpen(false)}
+                className="w-full py-2.5 px-5 rounded-full bg-[#0B3B2E] hover:bg-[#125442] text-white font-semibold text-sm cursor-pointer border-0 transition"
+              >
+                {t.close}
+              </button>
+            </Motion.div>
           </Motion.div>
         )}
       </AnimatePresence>

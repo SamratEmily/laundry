@@ -19,6 +19,7 @@ import FaqSection from './components/FaqSection'
 import ContactAndMap from './components/ContactAndMap'
 import Footer from './components/Footer'
 import FloatingWhatsApp from './components/FloatingWhatsApp'
+import InstallPrompt from './components/InstallPrompt'
 
 function AppContent() {
   const { lang } = useLang()
@@ -50,6 +51,7 @@ function AppContent() {
       </main>
       <Footer />
       <FloatingWhatsApp />
+      <InstallPrompt />
     </div>
     </MotionConfig>
   )
