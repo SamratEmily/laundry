@@ -1,4 +1,4 @@
-import { Sparkles } from 'lucide-react'
+import { ShieldCheck } from 'lucide-react'
 import WhatsAppButton from './WhatsAppButton'
 import { Reveal } from './MotionPrimitives'
 import { useLang } from '../context/LanguageContext'
@@ -48,7 +48,7 @@ export default function WhyUsBanner() {
               <div className="flex items-center justify-between gap-3 mb-5">
                 <span className="eyebrow-pill">{t.badge}</span>
                 <span className="w-10 h-10 rounded-full bg-[#C89D46] text-[#07241C] flex items-center justify-center shadow-sm">
-                  <Sparkles size={18} />
+                  <ShieldCheck size={18} />
                 </span>
               </div>
 

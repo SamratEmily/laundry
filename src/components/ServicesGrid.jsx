@@ -1,4 +1,4 @@
-import { ArrowUpRight, Zap, Clock, Sparkles, Truck } from 'lucide-react'
+import { ArrowUpRight, Zap, Clock, Timer, Truck } from 'lucide-react'
 import WhatsAppButton from './WhatsAppButton'
 import { Reveal, StaggerGrid, StaggerItem } from './MotionPrimitives'
 import { useLang } from '../context/LanguageContext'
@@ -19,7 +19,7 @@ const COPY = {
     turnaroundTitle: 'Need Express Turnaround?',
     turnaroundTiers: [
       { icon: Zap, time: '60-Min', label: 'Super Express', desc: 'Urgent priority care' },
-      { icon: Sparkles, time: '5-Hour', label: 'Rapid Wash', desc: 'Fast hotel return' },
+      { icon: Timer, time: '5-Hour', label: 'Rapid Wash', desc: 'Fast hotel return' },
       { icon: Clock, time: '12-Hour', label: 'Same-Day Care', desc: 'Morning to evening' },
       { icon: Truck, time: '24-Hour', label: 'Standard Fresh', desc: 'Free pickup & drop' },
     ],
@@ -71,7 +71,7 @@ const COPY = {
     turnaroundTitle: 'تحتاج تسليماً سريعاً؟',
     turnaroundTiers: [
       { icon: Zap, time: '60 دقيقة', label: 'سوبر إكسبريس', desc: 'أولوية قصوى وعاجلة' },
-      { icon: Sparkles, time: '5 ساعات', label: 'غسيل سريع', desc: 'توصيل سريع للفندق' },
+      { icon: Timer, time: '5 ساعات', label: 'غسيل سريع', desc: 'توصيل سريع للفندق' },
       { icon: Clock, time: '12 ساعة', label: 'نفس اليوم', desc: 'استلام وتسليم يومي' },
       { icon: Truck, time: '24 ساعة', label: 'قياسي منعش', desc: 'استلام وتوصيل مجاني' },
     ],
