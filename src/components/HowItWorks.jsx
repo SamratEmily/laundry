@@ -1,74 +1,76 @@
-import { ShieldCheck, Zap } from 'lucide-react'
+import { MessageSquareText, Truck, Sparkles, PackageCheck } from 'lucide-react'
 import WhatsAppButton from './WhatsAppButton'
+import { Reveal, StaggerGrid, StaggerItem } from './MotionPrimitives'
 import { useLang } from '../context/LanguageContext'
-import imgStep1 from '../assets/24_7_service.png'
-import imgStep2 from '../assets/delivery_pickup.png'
-import imgStep3 from '../assets/service_zone.png'
 
 const COPY = {
   en: {
-    eyebrow: '3 Simple Steps',
-    title: 'How we handle your laundry',
-    lead: 'A seamless hotel-to-hotel laundry process in Makkah. Zero apps, zero accounts — just message and relax.',
+    eyebrow: 'Our Workflows',
+    title: 'A Smooth Laundry Experience from Pickup to Delivery',
+    sub: 'Four effortless steps designed around your prayer times and hotel stay.',
     steps: [
       {
         num: '01',
-        title: 'Request via WhatsApp',
-        desc: "Share your hotel name and room number on WhatsApp. We confirm your pickup slot in under 2 minutes.",
-        badge: 'Real-time support',
-        img: imgStep1,
+        icon: MessageSquareText,
+        title: 'Request a Pickup',
+        desc: 'Contact us through WhatsApp with your hotel name and laundry requirements — we confirm in under 2 minutes.',
       },
       {
         num: '02',
-        title: 'Professional Pickup',
-        desc: 'Our uniformed courier arrives at your hotel within 15 minutes to collect and tag your laundry safely.',
-        badge: 'Fast collection',
-        img: imgStep2,
+        icon: Truck,
+        title: 'Quick Pickup',
+        desc: 'Our uniformed rider arrives at your doorstep within 15 minutes and carefully tags your order for separate handling.',
       },
       {
         num: '03',
-        title: 'Express Delivery',
-        desc: 'Your clothes return fresh, crisp, and neatly folded right to your hotel. Pay conveniently upon delivery.',
-        badge: 'On-time arrival',
-        img: imgStep3,
+        icon: Sparkles,
+        title: 'Expert Garment Treatment',
+        desc: 'Every item receives fabric-specific washing, fragrance-free Ihram care, or precision steam pressing.',
+      },
+      {
+        num: '04',
+        icon: PackageCheck,
+        title: 'Ready-to-Wear Delivery',
+        desc: 'Once inspected and freshly packed, your clothes are delivered back to your hotel room or lobby right on schedule.',
       },
     ],
-    guaranteeTitle: 'Our 100% Quality Guarantee',
-    guaranteeDesc:
-      "Your peace of mind is our priority. If you aren't completely delighted with the results, we'll re-wash for free or offer a full refund.",
-    guaranteeBtn: 'Get Started — Free First Collection',
+    callout:
+      "From separate garment care to express delivery and 24/7 availability, we're built for convenience in Makkah",
+    calloutBtn: 'Schedule A Pickup',
   },
   ar: {
-    eyebrow: '3 خطوات بسيطة',
-    title: 'كيف نعتني بغسيلك',
-    lead: 'عملية غسيل سلسة في مكة المكرمة. بدون تطبيقات أو حسابات — فقط أرسل رسالة واتساب.',
+    eyebrow: 'آلية العمل',
+    title: 'تجربة غسيل سلسة من الاستلام وحتى التسليم',
+    sub: 'أربع خطوات مريحة مصممة لتتناسب مع أوقات صلاتك وإقامتك الفندقية.',
     steps: [
       {
         num: '01',
-        title: 'اطلب عبر واتساب',
-        desc: 'أرسل اسم الفندق ورقم الغرفة على واتساب وسنؤكد موعد الاستلام خلال أقل من دقيقتين.',
-        badge: 'دعم فوري',
-        img: imgStep1,
+        icon: MessageSquareText,
+        title: 'اطلب الاستلام',
+        desc: 'راسلنا عبر واتساب باسم فندقك وطلبك وسنؤكد موعد الاستلام خلال أقل من دقيقتين.',
       },
       {
         num: '02',
-        title: 'استلام احترافي',
-        desc: 'يصل مندوبنا إلى فندقك خلال 15 دقيقة لاستلام ملابسك وترقيمها بأمان.',
-        badge: 'استلام سريع',
-        img: imgStep2,
+        icon: Truck,
+        title: 'استلام سريع',
+        desc: 'يصل مندوبنا إلى باب فندقك خلال 15 دقيقة ويُرقّم طلبك لضمان الغسيل المنفصل تماماً.',
       },
       {
         num: '03',
-        title: 'توصيل سريع',
-        desc: 'تعود ملابسك نظيفة ومنعشة ومطوية بعناية إلى فندقك. ادفع بكل سهولة عند الاستلام.',
-        badge: 'وصول في الموعد',
-        img: imgStep3,
+        icon: Sparkles,
+        title: 'معالجة احترافية للملابس',
+        desc: 'تحصل كل قطعة على العناية المناسبة لنوع قماشها مع منظفات فاخرة أو خالية من العطور للإحرام.',
+      },
+      {
+        num: '04',
+        icon: PackageCheck,
+        title: 'توصيل جاهز للارتداء',
+        desc: 'بعد الفحص والتغليف الأنيق، تعود ملابسك نظيفة ومنعشة إلى باب غرفتك في الموعد المحدد.',
       },
     ],
-    guaranteeTitle: 'ضمان الجودة بنسبة 100%',
-    guaranteeDesc:
-      'راحتك هي أولويتنا. إذا لم تكن راضياً تماماً عن النتائج، سنعيد الغسيل مجاناً أو نعيد لك المبلغ بالكامل.',
-    guaranteeBtn: 'ابدأ الآن — أول استلام مجاني',
+    callout:
+      'من الغسيل المنفصل إلى التوصيل السريع والتوافر على مدار 24/7، صُممنا لراحتك في مكة المكرمة',
+    calloutBtn: 'احجز استلاماً',
   },
 }
 
@@ -77,66 +79,69 @@ export default function HowItWorks() {
   const t = COPY[lang] || COPY.en
 
   return (
-    <section id="how" className="bg-[#F8FAF8]">
-      <div className="section-shell">
-        <div className="text-center mb-12">
-          <span className="section-eyebrow mb-4">{t.eyebrow}</span>
-          <h2 className="section-title mb-3">{t.title}</h2>
-          <p className="section-lead mx-auto">{t.lead}</p>
-        </div>
-
-        {/* 3-Column Step Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-          {t.steps.map((step) => (
-            <div
-              key={step.num}
-              className="modern-card rounded-3xl p-6 flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <span className="font-display font-bold text-2xl text-[#16A34A]">
-                    {step.num}
-                  </span>
-                  <span className="inline-flex items-center gap-1 bg-[#E8F5EC] text-[#114232] text-xs font-bold px-3 py-1 rounded-full">
-                    <Zap size={12} />
-                    {step.badge}
-                  </span>
-                </div>
-
-                <h3 className="font-bold text-lg text-[#0D1F17] mb-2">{step.title}</h3>
-                <p className="text-[#4A5D54] text-sm leading-relaxed mb-5">
-                  {step.desc}
-                </p>
-              </div>
-
-              <div className="rounded-2xl overflow-hidden aspect-[4/3] bg-[#F0F4F1] border border-[#0B241A]/6">
-                <img
-                  src={step.img}
-                  alt={step.title}
-                  className="w-full h-full object-cover block"
-                />
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Quality Guarantee Banner */}
-        <div className="obsidian-surface text-white rounded-3xl p-8 sm:p-11 text-center border border-white/10 shadow-xl">
-          <div className="w-12 h-12 rounded-2xl bg-[#C8A24A]/20 border border-[#C8A24A]/40 text-[#E8CE88] flex items-center justify-center mx-auto mb-4">
-            <ShieldCheck size={24} />
-          </div>
-          <h3 className="font-display font-bold text-2xl sm:text-3xl text-white mb-3">
-            {t.guaranteeTitle}
-          </h3>
-          <p className="text-white/80 max-w-xl mx-auto mb-7 text-sm sm:text-base leading-relaxed">
-            {t.guaranteeDesc}
-          </p>
-          <WhatsAppButton
-            isGeneral
-            label={t.guaranteeBtn}
-            size="lg"
-            variant="primary"
+    <section id="how" className="py-10 md:py-16">
+      <div className="page-wrap">
+        <div className="emerald-gradient text-white rounded-[32px] p-7 sm:p-11 md:p-14 shadow-2xl shadow-[#0B3B2E]/20 relative overflow-hidden">
+          <div
+            className="pointer-events-none absolute -top-24 -end-24 w-80 h-80 rounded-full opacity-20 blur-3xl"
+            style={{ background: 'radial-gradient(circle, #E5C170 0%, transparent 70%)' }}
           />
+
+          <div className="relative z-10">
+            <Reveal className="text-center max-w-2xl mx-auto mb-12">
+              <div className="eyebrow-pill-dark mb-4">{t.eyebrow}</div>
+              <h2
+                className="font-display font-bold text-white leading-[1.12] mb-3"
+                style={{ fontSize: 'clamp(1.95rem, 3.8vw, 3rem)' }}
+              >
+                {t.title}
+              </h2>
+              <p className="text-white/75 text-sm sm:text-base m-0">{t.sub}</p>
+            </Reveal>
+
+            <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12" stagger={0.08}>
+              {t.steps.map((step) => {
+                const Icon = step.icon
+                return (
+                  <StaggerItem
+                    key={step.num}
+                    className="rounded-[24px] bg-white/[0.06] hover:bg-white/[0.1] border border-white/12 hover:border-[#E5C170]/45 p-6 transition-all duration-200 flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between mb-6">
+                        <div className="w-12 h-12 rounded-2xl bg-[#C89D46]/20 border border-[#E5C170]/35 text-[#E5C170] flex items-center justify-center">
+                          <Icon size={22} strokeWidth={1.9} />
+                        </div>
+                        <span className="font-display font-bold text-2xl text-[#E5C170]/60">
+                          {step.num}
+                        </span>
+                      </div>
+
+                      <h3 className="font-display font-bold text-xl text-white mb-2.5">
+                        {step.title}
+                      </h3>
+                      <p className="text-white/75 text-sm leading-relaxed m-0">
+                        {step.desc}
+                      </p>
+                    </div>
+                  </StaggerItem>
+                )
+              })}
+            </StaggerGrid>
+
+            <Reveal delay={0.12} className="rounded-[24px] bg-white/[0.08] border border-[#E5C170]/30 px-6 py-6 sm:px-8 sm:py-7 flex flex-col lg:flex-row items-center justify-between gap-6">
+              <p className="font-display font-semibold text-xl sm:text-2xl text-white text-center lg:text-start leading-snug max-w-2xl m-0">
+                {t.callout}
+              </p>
+              <WhatsAppButton
+                isGeneral
+                label={t.calloutBtn}
+                size="lg"
+                variant="gold"
+                className="shrink-0"
+              />
+            </Reveal>
+          </div>
         </div>
       </div>
     </section>

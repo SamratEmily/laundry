@@ -1,126 +1,75 @@
-import { Star } from 'lucide-react'
+import { Star, Quote } from 'lucide-react'
+import { Reveal, StaggerGrid, StaggerItem } from './MotionPrimitives'
 import { useLang } from '../context/LanguageContext'
 
 const COPY = {
   en: {
-    eyebrow: '4.9 / 5 Rating',
-    title: 'Trusted by pilgrims & residents',
-    lead: 'Hear from guests across Makkah hotels and neighborhoods who rely on Easy Laundry every day.',
+    eyebrow: 'Reviews',
+    title: 'What Our Customers Say About Our Service',
+    ratingBadge: '4.9 ★ Google Reviews • 12,000+ Pilgrims Served',
     reviews: [
       {
         quote:
-          'Picked up right from our Clock Tower hotel lobby in 10 minutes and returned everything folded and smelling fresh the same evening.',
-        name: 'Abdullah Mansour',
-        role: 'Clock Tower Guest',
+          'Booking through WhatsApp was effortless, and the pickup arrived at our Clock Tower lobby in 10 minutes. Fresh clothes, quick delivery, and very respectful staff.',
+        name: 'Abdullah Al-Qahtani',
+        role: 'Clock Tower Hotel Guest',
+        initials: 'AQ',
       },
       {
         quote:
-          'My Ihram came back spotless and completely fragrance-free. Truly thoughtful service for Umrah pilgrims.',
-        name: 'Sarah Al-Otaibi',
-        role: 'Jabal Omar Resident',
+          'I really appreciated their fast response and professional handling. The team treated my thobes and Ihram carefully, and the steam pressing quality was immaculate.',
+        name: 'Faisal Al-Harbi',
+        role: 'Jabal Omar Visitor',
+        initials: 'FH',
       },
       {
         quote:
-          'Ordered at 1 AM after Tawaf and they still responded within two minutes on WhatsApp. Absolute lifesavers!',
-        name: 'Mohammed Al-Zahrani',
-        role: 'Al Safwah Towers',
+          'Reliable service with clear communication from start to finish. Their separate washing process gives total peace of mind that garments are handled hygienically.',
+        name: 'Saad Al-Ghamdi',
+        role: 'Al Safwah Towers Guest',
+        initials: 'SG',
       },
       {
         quote:
-          'Best laundry service in Makkah. Crisp steam pressing on my thobes and zero delivery fees.',
-        name: 'Fahad Bin Khalid',
-        role: 'Hilton Makkah Guest',
-      },
-      {
-        quote:
-          'Our family of five used Easy Laundry three times during our stay. Always punctual, polite, and immaculate.',
-        name: 'Lujain Al-Harbi',
-        role: 'Swissotel Makkah',
-      },
-      {
-        quote:
-          'Used the 60-minute Super Express before our flight from Jeddah. Everything arrived neatly packed on time.',
-        name: 'Sultan Al-Amri',
-        role: 'Aziziyah District',
-      },
-      {
-        quote:
-          'They handled my delicate embroidered abayas with extreme care. No shrinkage, no fading, just perfection.',
-        name: 'Amal Al-Dossari',
-        role: 'Misfalah Hotel Guest',
-      },
-      {
-        quote:
-          'Super easy WhatsApp booking in English and Arabic. Clear communication from pickup to drop-off.',
-        name: 'Waleed Al-Sudairi',
-        role: 'Kudai Visitor',
-      },
-      {
-        quote:
-          'Reliable, hygienic, and genuinely caring staff. I recommend Easy Laundry to everyone visiting Makkah.',
-        name: 'Nourah Al-Saud',
-        role: 'Al Awali Resident',
+          'Excellent laundry service near Masjid Al-Haram. Ordered after midnight following Tawaf — picked up on time, cleaned properly, and delivered neatly packed.',
+        name: 'Mohammed Al-Otaibi',
+        role: 'Umrah Pilgrim',
+        initials: 'MO',
       },
     ],
   },
   ar: {
-    eyebrow: 'تقييم 4.9 / 5',
-    title: 'موثوق من الحجاج والمقيمين',
-    lead: 'اقرأ آراء ضيوف فنادق وأحياء مكة الذين يعتمدون على إيزي لوندري يومياً.',
+    eyebrow: 'آراء العملاء',
+    title: 'ماذا يقول عملاؤنا عن خدماتنا',
+    ratingBadge: 'تقييم 4.9 ★ على جوجل • أكثر من 12,000 حاج ومعتمر',
     reviews: [
       {
         quote:
-          'تم الاستلام من لوبي فندق برج الساعة خلال 10 دقائق وعادت الملابس مطوية ونظيفة في نفس المساء.',
-        name: 'عبدالله منصور',
-        role: 'نزيل برج الساعة',
+          'الحجز عبر واتساب كان في غاية السهولة، ووصل المندوب إلى لوبي فندق برج الساعة خلال 10 دقائق. ملابس منعشة وتوصيل سريع وفريق محترم جداً.',
+        name: 'عبدالله القحطاني',
+        role: 'نزيل فنادق برج الساعة',
+        initials: 'ع ق',
       },
       {
         quote:
-          'عاد الإحرام ناصع البياض وخالياً تماماً من العطور. خدمة راقية ومراعية لاحتياجات المعتمرين.',
-        name: 'سارة العتيبي',
-        role: 'جبل عمر',
+          'أعجبتني سرعة الاستجابة والاحترافية العالية. تعامل الفريق مع ثيابي وإحرامي بعناية فائقة، وكانت جودة الكي بالبخار ممتازة للغاية.',
+        name: 'فيصل الحربي',
+        role: 'زائر جبل عمر',
+        initials: 'ف ح',
       },
       {
         quote:
-          'طلبت الساعة الواحدة فجراً بعد الطواف وردوا عليّ خلال دقيقتين عبر واتساب. خدمة رائعة بحق!',
-        name: 'محمد الزهراني',
-        role: 'أبراج الصفوة',
+          'خدمة موثوقة وتواصل واضح من البداية حتى التسليم. نظام الغسيل المنفصل يمنحك راحة بال تامة حول نظافة ملابسك.',
+        name: 'سعد الغامدي',
+        role: 'نزيل أبراج الصفوة',
+        initials: 'س غ',
       },
       {
         quote:
-          'أفضل مغسلة في مكة. كي بالبخار ممتاز للثياب بدون أي رسوم توصيل إضافية.',
-        name: 'فهد بن خالد',
-        role: 'نزيل هيلتون مكة',
-      },
-      {
-        quote:
-          'استخدمت عائلتنا الخدمة ثلاث مرات خلال إقامتنا. دائماً دقيقون ومهذبون وجودة عالية.',
-        name: 'لجين الحربي',
-        role: 'سويس أوتيل مكة',
-      },
-      {
-        quote:
-          'جربت خدمة الـ 60 دقيقة قبل رحلتنا ووصلت الملابس مغلفة ومرتبة في الوقت المحدد.',
-        name: 'سلطان العمري',
-        role: 'حي العزيزية',
-      },
-      {
-        quote:
-          'تعاملوا مع عباءاتي المطرزة بعناية فائقة دون أي بهتان أو انكماش.',
-        name: 'أمل الدوسري',
-        role: 'المسفلة',
-      },
-      {
-        quote:
-          'حجز سهل جداً عبر واتساب بالعربية والإنجليزية وتواصل واضح حتى التسليم.',
-        name: 'وليد السديري',
-        role: 'كدي',
-      },
-      {
-        quote:
-          'موثوقية ونظافة وفريق عمل متعاون جداً. أنصح بها لكل زائر لمكة المكرمة.',
-        name: 'نورة آل سعود',
-        role: 'العوالي',
+          'أفضل خدمة غسيل بالقرب من المسجد الحرام. طلبت بعد منتصف الليل بعد الطواف وتم الاستلام والتسليم في الموعد بتغليف أنيق.',
+        name: 'محمد العتيبي',
+        role: 'معتمر',
+        initials: 'م ع',
       },
     ],
   },
@@ -131,49 +80,60 @@ export default function Testimonials() {
   const t = COPY[lang] || COPY.en
 
   return (
-    <section id="reviews" className="bg-white">
-      <div className="section-shell">
-        <div className="text-center mb-12">
-          <span className="section-eyebrow mb-4">
-            <Star size={13} fill="currentColor" className="text-[#C8A24A]" />
-            {t.eyebrow}
-          </span>
-          <h2 className="section-title mb-3">{t.title}</h2>
-          <p className="section-lead mx-auto">{t.lead}</p>
-        </div>
+    <section id="reviews" className="py-14 md:py-20">
+      <div className="page-wrap">
+        <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-12">
+          <div className="max-w-xl">
+            <div className="eyebrow-pill mb-4">{t.eyebrow}</div>
+            <h2
+              className="font-display font-bold text-[#0B3B2E] leading-[1.12] m-0"
+              style={{ fontSize: 'clamp(1.95rem, 3.8vw, 3rem)' }}
+            >
+              {t.title}
+            </h2>
+          </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-[#C89D46]/35 shadow-sm text-xs sm:text-sm font-bold text-[#0B3B2E] self-start md:self-auto">
+            <Star size={15} className="fill-[#C89D46] text-[#C89D46] shrink-0" />
+            <span>{t.ratingBadge}</span>
+          </div>
+        </Reveal>
+
+        <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-6" stagger={0.08}>
           {t.reviews.map((rev) => (
-            <div
+            <StaggerItem
               key={rev.name}
-              className="modern-card rounded-3xl p-6 flex flex-col justify-between bg-[#F8FAF8]"
+              className="luxury-card rounded-[26px] p-7 sm:p-8 flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center gap-0.5 text-[#C8A24A] mb-3.5">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} size={14} fill="currentColor" />
-                  ))}
+                <div className="flex items-center justify-between gap-3 mb-5">
+                  <div className="flex items-center gap-1 text-[#C89D46]">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} size={15} className="fill-[#C89D46]" />
+                    ))}
+                  </div>
+                  <Quote size={26} className="text-[#0B3B2E]/15" />
                 </div>
-                <p className="text-[#0D1F17]/90 text-sm leading-relaxed mb-5">
+
+                <p className="text-[#0E1B16] text-[0.98rem] sm:text-base leading-relaxed mb-7">
                   “{rev.quote}”
                 </p>
               </div>
-              <div className="flex items-center gap-3 pt-4 border-t border-[#0B241A]/8">
-                <div className="w-9 h-9 rounded-full bg-[#114232] text-[#E8CE88] font-bold text-xs flex items-center justify-center shrink-0">
-                  {rev.name.slice(0, 1)}
+
+              <div className="flex items-center gap-3.5 pt-5 border-t border-[#0B3B2E]/8">
+                <div className="w-11 h-11 rounded-full bg-[#0B3B2E] text-[#E5C170] font-bold text-sm flex items-center justify-center shrink-0 ring-2 ring-[#C89D46]/30">
+                  {rev.initials}
                 </div>
                 <div>
-                  <div className="font-bold text-[#0D1F17] text-sm leading-tight">
-                    {rev.name}
-                  </div>
-                  <div className="text-[#16A34A] text-xs font-semibold mt-0.5">
+                  <div className="font-bold text-sm text-[#0B3B2E]">{rev.name}</div>
+                  <div className="text-xs font-semibold text-[#C89D46] mt-0.5">
                     {rev.role}
                   </div>
                 </div>
               </div>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGrid>
       </div>
     </section>
   )

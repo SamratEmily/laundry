@@ -1,34 +1,31 @@
 @import "tailwindcss";
 
 @theme {
-  /* 60% Warm Ivory & Neutral Surfaces */
-  --color-canvas: #FAF9F5;
-  --color-canvas-alt: #F2EFE7;
+  /* Luxury Makkah Hospitality Palette: Deep Emerald, Warm Gold & Crisp Ivory */
+  --color-ivory: #FAF9F5;
+  --color-alabaster: #F2EFE7;
   --color-surface: #FFFFFF;
-
-  /* 30% Deep Makkah Emerald & Obsidian */
-  --color-obsidian: #07241C;
-  --color-forest: #0B3B2E;
-  --color-emerald: #16A34A;
-  --color-emerald-dark: #15803D;
-  --color-emerald-soft: #E8F5EC;
-
-  /* 10% Warm Champagne Gold & Semantic Accents */
+  --color-emerald-deep: #0B3B2E;
+  --color-emerald-rich: #125442;
+  --color-emerald-soft: #E9F3EE;
   --color-gold: #C89D46;
-  --color-gold-light: #E5C170;
-  --color-urgent: #DC2626;
-  --color-urgent-soft: #FEF2F2;
-
-  /* Typography */
+  --color-gold-bright: #E5C170;
+  --color-gold-soft: #FBF5E6;
   --color-ink: #0E1B16;
-  --color-body: #4E635A;
-  --color-muted: #6B7E74;
+  --color-muted: #4E635A;
+  --color-whatsapp: #25D366;
 }
 
 @keyframes whatsapp-pulse {
-  0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.55); }
-  70% { box-shadow: 0 0 0 14px rgba(22, 163, 74, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 16px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+  }
 }
 
 @layer base {
@@ -39,15 +36,16 @@
 
   body {
     margin: 0;
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     background-color: #FAF9F5;
     color: #0E1B16;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
   }
 
-  html[dir='rtl'] body {
+  html[dir="rtl"] body {
     font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif;
   }
 
@@ -58,155 +56,80 @@
 
 @layer utilities {
   .font-display {
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: 'Cormorant Garamond', Georgia, serif;
   }
 
-  html[dir='rtl'] .font-display {
-    font-family: 'Cairo', system-ui, sans-serif;
+  html[dir="rtl"] .font-display {
+    font-family: 'Cairo', sans-serif;
   }
 
   .page-wrap {
-    max-width: 1180px;
+    max-width: 1240px;
     margin-left: auto;
     margin-right: auto;
     padding-left: 20px;
     padding-right: 20px;
   }
 
-  .section-shell {
-    max-width: 1180px;
-    margin-left: auto;
-    margin-right: auto;
-    padding: 72px 20px;
+  @media (min-width: 768px) {
+    .page-wrap {
+      padding-left: 32px;
+      padding-right: 32px;
+    }
   }
 
-  .eyebrow-pill,
-  .section-eyebrow {
+  .eyebrow-pill {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     padding: 6px 14px;
     border-radius: 9999px;
     font-size: 0.72rem;
-    font-weight: 800;
-    letter-spacing: 0.12em;
+    font-weight: 700;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     background-color: #FBF5E6;
-    color: #0B3B2E;
+    color: #8C6820;
     border: 1px solid rgba(200, 157, 70, 0.35);
   }
 
   .eyebrow-pill-dark {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     padding: 6px 14px;
     border-radius: 9999px;
     font-size: 0.72rem;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    background-color: rgba(200, 157, 70, 0.18);
-    color: #E5C170;
-    border: 1px solid rgba(229, 193, 112, 0.35);
-  }
-
-  .section-title {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: clamp(1.9rem, 4vw, 2.85rem);
     font-weight: 700;
-    line-height: 1.14;
-    letter-spacing: -0.02em;
-    color: #0B3B2E;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    background-color: rgba(229, 193, 112, 0.14);
+    color: #E5C170;
+    border: 1px solid rgba(229, 193, 112, 0.3);
   }
 
-  html[dir='rtl'] .section-title {
-    font-family: 'Cairo', system-ui, sans-serif;
-    letter-spacing: 0;
-  }
-
-  .section-lead {
-    color: #4E635A;
-    font-size: 1.02rem;
-    line-height: 1.65;
-    max-width: 620px;
-  }
-
-  .luxury-card,
-  .modern-card {
+  .luxury-card {
     background-color: #FFFFFF;
-    border: 1px solid rgba(11, 59, 46, 0.09);
-    box-shadow: 0 2px 6px rgba(11, 59, 46, 0.04), 0 14px 34px -16px rgba(11, 59, 46, 0.1);
-    transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+    border: 1px solid rgba(11, 59, 46, 0.08);
+    box-shadow: 0 10px 30px -12px rgba(11, 59, 46, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
   }
 
-  .luxury-card:hover,
-  .modern-card:hover {
+  .luxury-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 6px 14px rgba(11, 59, 46, 0.06), 0 22px 44px -18px rgba(11, 59, 46, 0.16);
-    border-color: rgba(200, 157, 70, 0.42);
-  }
-
-  .obsidian-surface {
-    background: radial-gradient(circle at 82% 12%, rgba(200, 157, 70, 0.14) 0%, transparent 45%),
-      radial-gradient(circle at 12% 88%, rgba(22, 163, 74, 0.14) 0%, transparent 42%),
-      linear-gradient(160deg, #0B3B2E 0%, #07241C 100%);
+    box-shadow: 0 18px 40px -16px rgba(11, 59, 46, 0.15);
+    border-color: rgba(200, 157, 70, 0.45);
   }
 
   .emerald-gradient {
-    background: linear-gradient(145deg, #0B3B2E 0%, #114F3D 55%, #07241C 100%);
+    background: linear-gradient(145deg, #072A20 0%, #0B3B2E 52%, #125442 100%);
   }
 
   .gold-gradient {
-    background: linear-gradient(145deg, #E5C170 0%, #C89D46 100%);
+    background: linear-gradient(145deg, #D9B25F 0%, #C89D46 55%, #B58932 100%);
   }
 
   .whatsapp-glow {
     animation: whatsapp-pulse 2.2s infinite;
   }
-}
-
-/* Modern Accordion Styling */
-details.modern-accordion {
-  background: #FFFFFF;
-  border-radius: 18px;
-  border: 1px solid rgba(11, 59, 46, 0.09);
-  box-shadow: 0 2px 6px rgba(11, 59, 46, 0.04);
-  overflow: hidden;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-details.modern-accordion[open] {
-  border-color: rgba(200, 157, 70, 0.45);
-  box-shadow: 0 12px 30px -14px rgba(11, 59, 46, 0.14);
-}
-
-details.modern-accordion summary {
-  list-style: none;
-  cursor: pointer;
-  padding: 18px 22px;
-  font-weight: 700;
-  color: #0B3B2E;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  transition: background-color 0.15s ease;
-}
-
-details.modern-accordion summary::-webkit-details-marker {
-  display: none;
-}
-
-details.modern-accordion summary:hover {
-  background-color: #FAF9F5;
-}
-
-details.modern-accordion[open] summary {
-  background-color: #FBF5E6;
-  color: #0B3B2E;
-}
-
-details.modern-accordion[open] summary .acc-chevron {
-  transform: rotate(180deg);
 }

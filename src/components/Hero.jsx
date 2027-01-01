@@ -1,165 +1,264 @@
-import { Sparkles, Clock, Truck, ShieldCheck, Star, ArrowRight } from 'lucide-react'
+import { useState, useEffect } from 'react'
+import { motion as Motion, AnimatePresence } from 'framer-motion'
+import { ArrowUpRight, ShieldCheck, Clock, Star, Sparkles } from 'lucide-react'
 import WhatsAppButton from './WhatsAppButton'
 import { useLang } from '../context/LanguageContext'
-import heroBg from '../assets/hero-banner-2.jpeg'
+import heroImg1 from '../assets/afrin-laundry-team.jpg'
+import heroImg2 from '../assets/afrin-laundry-signage.jpg'
+import heroImg3 from '../assets/ihram-care.png'
+import heroImg4 from '../assets/delivery_pickup.png'
 
 const COPY = {
   en: {
-    pill: 'Afrin Laundry • Premium 24/7 Makkah Care',
-    h1Start: 'Fresh, Pristine Laundry',
-    h1Accent: 'Delivered to Your Hotel.',
-    sub: 'Superior textile care designed for Hajj & Umrah pilgrims and Makkah residents. Free doorstep pickup in 15 minutes — day or night.',
-    ctaPrimary: 'Book Free Pickup on WhatsApp',
-    ctaSecondary: 'Explore Services',
-    trustTitle: 'Trusted by 12,000+ satisfied pilgrims',
-    trustQuote:
-      '“Exceptional care and speed! Collected from our hotel lobby and returned perfectly folded within hours.”',
-    stats: [
-      { icon: Clock, value: '24/7', label: 'Always Open' },
-      { icon: Truck, value: '15 Min', label: 'Rapid Pickup' },
-      { icon: ShieldCheck, value: 'FREE', label: 'Pickup & Delivery' },
+    pill: '24/7 Luxury Hotel Laundry • Makkah Al-Mukarramah',
+    btnServices: 'Our Services',
+    btnPickup: 'Schedule A Pickup',
+    trustBadges: [
+      { icon: Clock, text: '15-Min Pickup' },
+      { icon: ShieldCheck, text: 'Separate Hygienic Wash' },
+      { icon: Star, text: '4.9★ Rated (12,000+ Pilgrims)' },
     ],
-    floatingBadgeTitle: '100% Fragrance-Free',
-    floatingBadgeSub: 'Sacred Ihram Specialist',
+    slides: [
+      {
+        tab: 'Trusted Services',
+        tag: '01',
+        titleWhite: 'Afrin Laundry',
+        titleGold: 'Makkah Service',
+        desc: 'Makkah’s most trusted hotel & residential laundry service — crisp garments, separate hygienic wash cycles, and free doorstep pickup.',
+        img: heroImg1,
+      },
+      {
+        tab: 'Fresh Laundry',
+        tag: '02',
+        titleWhite: 'Fresh Laundry',
+        titleGold: 'Delivered Fast.',
+        desc: 'Same-day wash, steam pressing, and neat packaging returned right to your hotel room or lobby so you can focus on worship.',
+        img: heroImg2,
+      },
+      {
+        tab: 'Special Care',
+        tag: '03',
+        titleWhite: 'Separate Washing &',
+        titleGold: 'Pure Ihram Care',
+        desc: 'Every customer’s order is washed individually with 100% fragrance-free, gentle detergents tailored for sacred Ihram, thobes, and abayas.',
+        img: heroImg3,
+      },
+      {
+        tab: 'Fast Pickup & Delivery',
+        tag: '04',
+        titleWhite: 'Doorstep Pickup',
+        titleGold: 'in Minutes',
+        desc: 'Free express collection across Clock Tower, Jabal Omar, Ajyad, Aziziyah, and Misfalah — operating 24 hours a day, 7 days a week.',
+        img: heroImg4,
+      },
+    ],
   },
   ar: {
-    pill: 'مغسلة عفرين • خدمة فاخرة في مكة 24/7',
-    h1Start: 'ملابس نظيفة ومنعشة',
-    h1Accent: 'تصلك حتى باب فندقك.',
-    sub: 'عناية فائقة بالأقمشة مصممة لضيوف الرحمن وسكان مكة المكرمة. استلام مجاني خلال 15 دقيقة ليلاً ونهاراً.',
-    ctaPrimary: 'احجز الاستلام المجاني عبر واتساب',
-    ctaSecondary: 'استعرض الخدمات',
-    trustTitle: 'موثوق من أكثر من 12,000 حاج ومعتمر',
-    trustQuote:
-      '«عناية استثنائية وسرعة مذهلة! تم استلام الملابس من الفندق وإعادتها مطوية ونظيفة خلال ساعات.»',
-    stats: [
-      { icon: Clock, value: '24/7', label: 'مفتوح دائماً' },
-      { icon: Truck, value: '15 دقيقة', label: 'استلام سريع' },
-      { icon: ShieldCheck, value: 'مجاني', label: 'الاستلام والتوصيل' },
+    pill: 'خدمة غسيل فندقية فاخرة 24/7 • مكة المكرمة',
+    btnServices: 'خدماتنا',
+    btnPickup: 'احجز استلاماً مجانياً',
+    trustBadges: [
+      { icon: Clock, text: 'استلام خلال 15 دقيقة' },
+      { icon: ShieldCheck, text: 'غسيل منفصل وصحي' },
+      { icon: Star, text: 'تقييم 4.9★ (+12,000 حاج)' },
     ],
-    floatingBadgeTitle: 'خالي من العطور 100%',
-    floatingBadgeSub: 'عناية متخصصة بالإحرام',
+    slides: [
+      {
+        tab: 'خدمات موثوقة',
+        tag: '01',
+        titleWhite: 'مغسلة عفرين',
+        titleGold: 'خدمة مكة الفاخرة',
+        desc: 'خدمة الغسيل الأكثر موثوقية للحجاج والمقيمين في مكة — غسيل منفصل وصحي واستلام وتوصيل مجاني من باب فندقك.',
+        img: heroImg1,
+      },
+      {
+        tab: 'غسيل منعش',
+        tag: '02',
+        titleWhite: 'ملابس نظيفة',
+        titleGold: 'تصل بسرعة فائقة.',
+        desc: 'غسيل وكي بالبخار وتغليف أنيق يعود إليك في نفس اليوم لتتفرغ تماماً لعبادتك وراحتك.',
+        img: heroImg2,
+      },
+      {
+        tab: 'عناية خاصة',
+        tag: '03',
+        titleWhite: 'غسيل منفصل و',
+        titleGold: 'عناية نقية بالإحرام',
+        desc: 'يُغسل طلب كل عميل بشكل منفصل تماماً باستخدام منظفات لطيفة وخالية من العطور للإحرام والثياب والعباءات.',
+        img: heroImg3,
+      },
+      {
+        tab: 'استلام وتوصيل سريع',
+        tag: '04',
+        titleWhite: 'استلام من بابك',
+        titleGold: 'خلال دقائق',
+        desc: 'تغطية سريعة ومجانية لبرج الساعة وجبل عمر وأجياد والعزيزية والمسفلة على مدار 24 ساعة طوال الأسبوع.',
+        img: heroImg4,
+      },
+    ],
   },
 }
 
 export default function Hero() {
   const { lang } = useLang()
   const t = COPY[lang] || COPY.en
+  const [active, setActive] = useState(0)
+  const [paused, setPaused] = useState(false)
+
+  useEffect(() => {
+    if (paused) return
+    const timer = setInterval(() => {
+      setActive((prev) => (prev + 1) % t.slides.length)
+    }, 6500)
+    return () => clearInterval(timer)
+  }, [paused, t.slides.length])
+
+  const current = t.slides[active] || t.slides[0]
 
   return (
-    <section id="top" className="obsidian-surface text-white relative overflow-hidden">
-      <div className="page-wrap py-14 sm:py-20 lg:py-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Copy Column */}
-          <div className="lg:col-span-7 text-center lg:text-start">
+    <section id="top" className="pt-3 pb-10 md:pt-4 md:pb-14">
+      <div className="page-wrap">
+        <div
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          className="relative rounded-[28px] md:rounded-[36px] overflow-hidden bg-[#072A20] min-h-[580px] md:min-h-[650px] flex flex-col justify-between shadow-2xl shadow-[#0B3B2E]/20"
+        >
+          {/* Animated Background Image */}
+          <AnimatePresence mode="wait">
+            <Motion.div
+              key={active}
+              initial={{ opacity: 0.35, scale: 1.04 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0.25 }}
+              transition={{ duration: 0.7, ease: 'easeOut' }}
+              className="absolute inset-0"
+            >
+              <img
+                src={current.img}
+                alt={current.tab}
+                className="w-full h-full object-cover object-top"
+              />
+              {/* Editorial Luxury Deep Emerald Overlay */}
+              <div
+                className="absolute inset-0"
+                style={{
+                  background:
+                    'linear-gradient(105deg, rgba(7, 36, 28, 0.90) 0%, rgba(11, 59, 46, 0.68) 46%, rgba(7, 36, 28, 0.22) 100%)',
+                }}
+              />
+              <div
+                className="absolute inset-0"
+                style={{
+                  background:
+                    'linear-gradient(180deg, rgba(7, 36, 28, 0.2) 0%, rgba(7, 36, 28, 0.15) 55%, rgba(7, 36, 28, 0.88) 100%)',
+                }}
+              />
+            </Motion.div>
+          </AnimatePresence>
+
+          {/* Top Content Area */}
+          <div className="relative z-10 px-6 pt-10 pb-8 sm:px-10 md:px-14 md:pt-14 max-w-3xl">
+            {/* Eyebrow Pill */}
             <div className="eyebrow-pill-dark mb-6">
-              <Sparkles size={14} className="text-[#E5C170]" />
+              <Sparkles size={13} />
               <span>{t.pill}</span>
             </div>
 
-            <h1
-              className="font-display font-bold text-white leading-[1.09] tracking-[-0.02em] mb-5"
-              style={{ fontSize: 'clamp(2.25rem, 5vw, 3.65rem)' }}
-            >
-              {t.h1Start}{' '}
-              <span className="text-[#E5C170] block sm:inline">{t.h1Accent}</span>
-            </h1>
+            {/* Slide Headline & Copy */}
+            <AnimatePresence mode="wait">
+              <Motion.div
+                key={`copy-${active}-${lang}`}
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.4 }}
+              >
+                <h1
+                  className="font-display font-bold text-white leading-[1.06] tracking-tight mb-5"
+                  style={{ fontSize: 'clamp(2.4rem, 5.6vw, 4.4rem)' }}
+                >
+                  <span className="block">{current.titleWhite}</span>
+                  <span className="block text-[#E5C170]">{current.titleGold}</span>
+                </h1>
 
-            <p className="text-white/78 text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8">
-              {t.sub}
-            </p>
+                <p className="text-white/85 text-base sm:text-lg leading-relaxed max-w-xl mb-8">
+                  {current.desc}
+                </p>
+              </Motion.div>
+            </AnimatePresence>
 
-            {/* Dual CTAs */}
-            <div className="flex flex-col sm:flex-row items-center lg:items-start justify-center lg:justify-start gap-3.5 mb-8">
-              <WhatsAppButton
-                isGeneral
-                label={t.ctaPrimary}
-                size="lg"
-                variant="gold"
-                className="w-full sm:w-auto"
-              />
+            {/* Dual Pill CTAs */}
+            <div className="flex flex-wrap items-center gap-3.5 mb-8">
               <a
                 href="#services"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white/[0.08] hover:bg-white/[0.15] border border-white/15 text-white font-semibold text-base transition no-underline"
+                className="group inline-flex items-center justify-between gap-3.5 bg-[#C89D46] hover:bg-[#B88D38] text-[#07241C] font-semibold text-base py-3 ps-6 pe-3 rounded-full shadow-lg shadow-[#C89D46]/25 transition-all no-underline"
               >
-                <span>{t.ctaSecondary}</span>
-                <ArrowRight size={17} />
-              </a>
-            </div>
-
-            {/* Trust Quote */}
-            <div className="bg-white/[0.06] border border-white/10 rounded-2xl p-5 max-w-xl mx-auto lg:mx-0 text-start">
-              <div className="flex items-center gap-2 mb-1.5">
-                <div className="flex items-center text-[#E5C170]">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} size={14} fill="currentColor" />
-                  ))}
-                </div>
-                <span className="text-xs sm:text-sm font-bold text-[#E5C170]">
-                  {t.trustTitle}
+                <span>{t.btnServices}</span>
+                <span className="w-9 h-9 rounded-full bg-[#0B3B2E] text-[#E5C170] inline-flex items-center justify-center transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  <ArrowUpRight size={17} strokeWidth={2.3} />
                 </span>
-              </div>
-              <p className="text-white/80 italic text-sm leading-relaxed m-0">
-                {t.trustQuote}
-              </p>
+              </a>
+
+              <WhatsAppButton
+                isGeneral
+                label={t.btnPickup}
+                size="lg"
+                variant="glass"
+              />
+            </div>
+
+            {/* Trust Micro-Badges */}
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 text-xs sm:text-sm text-white/80 font-medium">
+              {t.trustBadges.map((b) => {
+                const Icon = b.icon
+                return (
+                  <div key={b.text} className="inline-flex items-center gap-2">
+                    <Icon size={15} className="text-[#E5C170] shrink-0" />
+                    <span>{b.text}</span>
+                  </div>
+                )
+              })}
             </div>
           </div>
 
-          {/* Right Framed Visual Column */}
-          <div className="lg:col-span-5">
-            <div className="relative rounded-3xl overflow-hidden border border-[#E5C170]/25 shadow-2xl bg-[#07241C]">
-              <div className="aspect-[4/3] lg:aspect-[4/4.4] w-full overflow-hidden">
-                <img
-                  src={heroBg}
-                  alt="Afrin Laundry Makkah near Masjid Al-Haram"
-                  className="w-full h-full object-cover object-center"
-                />
-                <div
-                  className="absolute inset-0"
-                  style={{
-                    background:
-                      'linear-gradient(180deg, rgba(7,36,28,0.08) 0%, rgba(7,36,28,0.72) 100%)',
-                  }}
-                />
-              </div>
-
-              <div className="absolute bottom-4 inset-x-4 bg-[#07241C]/88 backdrop-blur-md border border-[#E5C170]/25 rounded-2xl p-4 flex items-center gap-3.5">
-                <div className="w-11 h-11 rounded-xl bg-[#C89D46]/20 border border-[#E5C170]/40 flex items-center justify-center shrink-0">
-                  <ShieldCheck size={22} className="text-[#E5C170]" />
-                </div>
-                <div>
-                  <div className="text-white font-bold text-sm leading-tight">
-                    {t.floatingBadgeTitle}
-                  </div>
-                  <div className="text-white/70 text-xs mt-0.5">
-                    {t.floatingBadgeSub}
-                  </div>
-                </div>
-              </div>
+          {/* Bottom Interactive 4-Tab Frosted Bar */}
+          <div className="relative z-10 px-4 pb-5 sm:px-8 md:px-14 md:pb-8">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+              {t.slides.map((slide, idx) => {
+                const isSelected = idx === active
+                return (
+                  <button
+                    key={slide.tab}
+                    type="button"
+                    onClick={() => setActive(idx)}
+                    className={`text-start px-4 py-3.5 rounded-2xl backdrop-blur-md transition-all duration-200 cursor-pointer border ${
+                      isSelected
+                        ? 'bg-white/18 border-[#E5C170]/70 text-white shadow-lg'
+                        : 'bg-white/8 hover:bg-white/14 border-white/12 text-white/75'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2 mb-1">
+                      <span
+                        className={`text-[0.7rem] font-bold tracking-widest ${
+                          isSelected ? 'text-[#E5C170]' : 'text-white/50'
+                        }`}
+                      >
+                        {slide.tag}
+                      </span>
+                      <span
+                        className={`h-1.5 rounded-full transition-all duration-300 ${
+                          isSelected ? 'w-7 bg-[#E5C170]' : 'w-2 bg-white/30'
+                        }`}
+                      />
+                    </div>
+                    <div className="text-xs sm:text-sm font-semibold truncate">
+                      {slide.tab}
+                    </div>
+                  </button>
+                )
+              })}
             </div>
           </div>
-        </div>
-
-        {/* Bottom 3-Column Metrics Bar */}
-        <div className="mt-12 pt-8 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-4">
-          {t.stats.map(({ icon: Icon, value, label }) => (
-            <div
-              key={value}
-              className="flex items-center gap-4 bg-white/[0.05] border border-white/10 rounded-2xl px-5 py-4"
-            >
-              <div className="w-11 h-11 rounded-xl bg-[#C89D46]/18 border border-[#E5C170]/35 flex items-center justify-center shrink-0">
-                <Icon size={20} className="text-[#E5C170]" />
-              </div>
-              <div>
-                <div className="font-display font-bold text-xl text-white leading-tight">
-                  {value}
-                </div>
-                <div className="text-white/65 text-xs font-medium mt-0.5">
-                  {label}
-                </div>
-              </div>
-            </div>
-          ))}
         </div>
       </div>
     </section>
