@@ -7,6 +7,8 @@ OLD_DOMAIN="afrinlaundry.samratemily.com"
 WEB_ROOT="/var/www/${DOMAIN}"
 NGINX_AVAIL="/etc/nginx/sites-available/${DOMAIN}"
 NGINX_ENABLED="/etc/nginx/sites-enabled/${DOMAIN}"
+CERT_FULLCHAIN="/etc/letsencrypt/live/${DOMAIN}/fullchain.pem"
+CERT_PRIVKEY="/etc/letsencrypt/live/${DOMAIN}/privkey.pem"
 
 if [ "$(id -u)" -ne 0 ]; then
   IFS= read -r SUDO_PASS || true
@@ -31,12 +33,12 @@ else
 fi
 
 echo "==> Ensuring web root ${WEB_ROOT} exists and is writable by $(id -un)..."
-run_sudo mkdir -p "${WEB_ROOT}"
+run_sudo mkdir -p "${WEB_ROOT}/.well-known/acme-challenge"
 run_sudo chown -R "$(id -un):$(id -gn)" "${WEB_ROOT}"
 
-# Only write the base Nginx config if it does not exist yet (so we don't clobber Certbot SSL blocks)
-if [ ! -f "${NGINX_AVAIL}" ]; then
-  echo "==> Creating Nginx config at ${NGINX_AVAIL}..."
+# Step 1: Ensure HTTP Nginx config exists so ACME webroot validation can succeed
+if ! run_sudo test -f "${CERT_FULLCHAIN}"; then
+  echo "==> Writing HTTP Nginx config at ${NGINX_AVAIL}..."
   run_sudo_tee "${NGINX_AVAIL}" <<'EOF'
 server {
     listen 80;
@@ -46,7 +48,91 @@ server {
     root /var/www/afrinlaundry.com;
     index index.html;
 
+    location ^~ /.well-known/acme-challenge/ {
+        default_type "text/plain";
+        root /var/www/afrinlaundry.com;
+    }
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
+EOF
+  run_sudo ln -sf "${NGINX_AVAIL}" "${NGINX_ENABLED}"
+  run_sudo nginx -t
+  run_sudo systemctl reload nginx
+
+  # Request Let's Encrypt certificate via webroot (no nginx certbot plugin required)
+  if command -v certbot >/dev/null 2>&1; then
+    RESOLVED_IP=$(dig +short @1.1.1.1 "${DOMAIN}" A 2>/dev/null | head -n 1 || true)
+    if [ -z "${RESOLVED_IP}" ]; then
+      RESOLVED_IP=$(getent ahostsv4 "${DOMAIN}" 2>/dev/null | awk 'NR==1{print $1}' || true)
+    fi
+    if [ -n "${RESOLVED_IP}" ]; then
+      echo "==> DNS for ${DOMAIN} resolves to ${RESOLVED_IP}. Requesting SSL certificate via Certbot webroot..."
+      if run_sudo certbot certonly --webroot \
+        -w "${WEB_ROOT}" \
+        -d "${DOMAIN}" -d "${WWW_DOMAIN}" \
+        --non-interactive --agree-tos --register-unsafely-without-email; then
+        echo "==> SSL certificate issued successfully for ${DOMAIN}!"
+      else
+        echo "::warning::Certbot could not issue SSL yet (check DNS propagation or Cloudflare proxy mode)."
+      fi
+    else
+      echo "::warning::DNS for ${DOMAIN} does not resolve yet. Skipping Certbot until A record is added."
+    fi
+  else
+    echo "::warning::certbot not installed on VPS. Skipping automatic SSL."
+  fi
+fi
+
+# Step 2: Once SSL certificate exists, write full HTTPS + HTTP->HTTPS + www->apex Nginx config
+if run_sudo test -f "${CERT_FULLCHAIN}"; then
+  echo "==> Configuring HTTPS Nginx vhost for ${DOMAIN}..."
+  run_sudo_tee "${NGINX_AVAIL}" <<'EOF'
+server {
+    listen 80;
+    listen [::]:80;
+    server_name afrinlaundry.com www.afrinlaundry.com;
+
+    location ^~ /.well-known/acme-challenge/ {
+        default_type "text/plain";
+        root /var/www/afrinlaundry.com;
+    }
+
+    location / {
+        return 301 https://afrinlaundry.com$request_uri;
+    }
+}
+
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name www.afrinlaundry.com;
+
+    ssl_certificate /etc/letsencrypt/live/afrinlaundry.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/afrinlaundry.com/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_prefer_server_ciphers off;
+
+    return 301 https://afrinlaundry.com$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name afrinlaundry.com;
+
+    ssl_certificate /etc/letsencrypt/live/afrinlaundry.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/afrinlaundry.com/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_prefer_server_ciphers off;
+
+    root /var/www/afrinlaundry.com;
+    index index.html;
+
     # Security headers
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
     add_header X-Content-Type-Options "nosniff" always;
     add_header X-Frame-Options "SAMEORIGIN" always;
     add_header Referrer-Policy "strict-origin-when-cross-origin" always;
@@ -76,51 +162,17 @@ server {
     }
 }
 EOF
-else
-  echo "==> Nginx config ${NGINX_AVAIL} already exists, preserving it."
-fi
-
-if [ ! -L "${NGINX_ENABLED}" ]; then
-  echo "==> Enabling Nginx site ${DOMAIN}..."
   run_sudo ln -sf "${NGINX_AVAIL}" "${NGINX_ENABLED}"
-fi
+  run_sudo nginx -t
+  run_sudo systemctl reload nginx
+  echo "==> HTTPS Nginx config active for https://${DOMAIN}/"
 
-echo "==> Testing and reloading Nginx..."
-run_sudo nginx -t
-run_sudo systemctl reload nginx
-
-# Attempt automatic Let's Encrypt SSL provisioning once DNS points to this server
-if ! run_sudo test -f "/etc/letsencrypt/live/${DOMAIN}/fullchain.pem"; then
-  if command -v certbot >/dev/null 2>&1; then
-    RESOLVED_IP=$(dig +short @1.1.1.1 "${DOMAIN}" A 2>/dev/null | head -n 1 || true)
-    if [ -z "${RESOLVED_IP}" ]; then
-      RESOLVED_IP=$(getent ahostsv4 "${DOMAIN}" 2>/dev/null | awk 'NR==1{print $1}' || true)
-    fi
-    if [ -n "${RESOLVED_IP}" ]; then
-      echo "==> DNS for ${DOMAIN} resolves to ${RESOLVED_IP}. Requesting SSL certificate via Certbot..."
-      if run_sudo certbot --nginx \
-        -d "${DOMAIN}" -d "${WWW_DOMAIN}" \
-        --non-interactive --agree-tos --register-unsafely-without-email --redirect; then
-        echo "==> SSL certificate issued successfully for ${DOMAIN}!"
-      else
-        echo "::warning::Certbot could not issue SSL yet (check DNS propagation or Cloudflare proxy mode)."
-      fi
-    else
-      echo "::warning::DNS for ${DOMAIN} does not resolve yet. Skipping Certbot until A record is added."
-    fi
-  else
-    echo "::warning::certbot not installed on VPS. Skipping automatic SSL."
-  fi
-else
-  echo "==> SSL certificate already exists for ${DOMAIN}."
-fi
-
-# Once SSL is active on afrinlaundry.com, redirect old subdomain if present
-if run_sudo test -f "/etc/letsencrypt/live/${DOMAIN}/fullchain.pem" && [ -f "/etc/nginx/sites-available/${OLD_DOMAIN}" ]; then
-  if ! grep -q "return 301 https://${DOMAIN}" "/etc/nginx/sites-available/${OLD_DOMAIN}"; then
-    echo "==> Updating ${OLD_DOMAIN} to 301-redirect to https://${DOMAIN}..."
-    if run_sudo test -f "/etc/letsencrypt/live/${OLD_DOMAIN}/fullchain.pem"; then
-      run_sudo_tee "/etc/nginx/sites-available/${OLD_DOMAIN}" <<'EOF'
+  # Step 3: 301-redirect old subdomain to https://afrinlaundry.com
+  if [ -f "/etc/nginx/sites-available/${OLD_DOMAIN}" ]; then
+    if ! grep -q "return 301 https://${DOMAIN}" "/etc/nginx/sites-available/${OLD_DOMAIN}"; then
+      if run_sudo test -f "/etc/letsencrypt/live/${OLD_DOMAIN}/fullchain.pem"; then
+        echo "==> Updating ${OLD_DOMAIN} to 301-redirect to https://${DOMAIN}..."
+        run_sudo_tee "/etc/nginx/sites-available/${OLD_DOMAIN}" <<'EOF'
 server {
     listen 80;
     listen [::]:80;
@@ -135,13 +187,14 @@ server {
 
     ssl_certificate /etc/letsencrypt/live/afrinlaundry.samratemily.com/fullchain.pem;
     ssl_certificate_key /etc/letsencrypt/live/afrinlaundry.samratemily.com/privkey.pem;
-    include /etc/letsencrypt/options-ssl-nginx.conf;
-    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_prefer_server_ciphers off;
 
     return 301 https://afrinlaundry.com$request_uri;
 }
 EOF
-      run_sudo nginx -t && run_sudo systemctl reload nginx
+        run_sudo nginx -t && run_sudo systemctl reload nginx
+      fi
     fi
   fi
 fi
