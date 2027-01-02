@@ -92,7 +92,10 @@ run_sudo systemctl reload nginx
 # Attempt automatic Let's Encrypt SSL provisioning once DNS points to this server
 if ! run_sudo test -f "/etc/letsencrypt/live/${DOMAIN}/fullchain.pem"; then
   if command -v certbot >/dev/null 2>&1; then
-    RESOLVED_IP=$(getent ahostsv4 "${DOMAIN}" 2>/dev/null | awk 'NR==1{print $1}' || true)
+    RESOLVED_IP=$(dig +short @1.1.1.1 "${DOMAIN}" A 2>/dev/null | head -n 1 || true)
+    if [ -z "${RESOLVED_IP}" ]; then
+      RESOLVED_IP=$(getent ahostsv4 "${DOMAIN}" 2>/dev/null | awk 'NR==1{print $1}' || true)
+    fi
     if [ -n "${RESOLVED_IP}" ]; then
       echo "==> DNS for ${DOMAIN} resolves to ${RESOLVED_IP}. Requesting SSL certificate via Certbot..."
       if run_sudo certbot --nginx \
