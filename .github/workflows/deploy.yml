@@ -50,6 +50,9 @@ jobs:
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
 
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Download dist artifact
         uses: actions/download-artifact@v4
         with:
@@ -59,20 +62,37 @@ jobs:
       - name: Install rsync & sshpass
         run: sudo apt-get update -qq && sudo apt-get install -y -qq rsync sshpass
 
-      - name: Sync dist to VPS
+      - name: Provision Nginx & SSL for afrinlaundry.com
         env:
           VPS_HOST: ${{ secrets.VPS_HOST }}
           VPS_USER: ${{ secrets.VPS_USER }}
           VPS_PASSWORD: ${{ secrets.VPS_PASSWORD }}
-          VPS_TARGET: /var/www/afrinlaundry.samratemily.com/
         run: |
           if [ -z "$VPS_HOST" ] || [ -z "$VPS_USER" ] || [ -z "$VPS_PASSWORD" ]; then
             echo "Missing required secrets: VPS_HOST, VPS_USER, VPS_PASSWORD"
             exit 1
           fi
+          sshpass -p "$VPS_PASSWORD" ssh -o StrictHostKeyChecking=no \
+            "${VPS_USER}@${VPS_HOST}" 'bash -s' < deploy/setup-vps.sh
+
+      - name: Sync dist to VPS
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_PASSWORD: ${{ secrets.VPS_PASSWORD }}
+          VPS_TARGET: /var/www/afrinlaundry.com/
+        run: |
           sshpass -p "$VPS_PASSWORD" rsync -avz --delete \
             -e "ssh -o StrictHostKeyChecking=no" \
             dist/ "${VPS_USER}@${VPS_HOST}:${VPS_TARGET}"
 
       - name: Verify live site
-        run: curl -fsSI https://afrinlaundry.samratemily.com/ | head -n 5
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+        run: |
+          if curl -fsSI --max-time 10 https://afrinlaundry.com/ | head -n 5; then
+            echo "HTTPS live at https://afrinlaundry.com/"
+          else
+            echo "::warning::https://afrinlaundry.com/ is not reachable yet (DNS or SSL pending). Verifying Nginx vhost directly on VPS..."
+            curl -fsSI --max-time 10 -H "Host: afrinlaundry.com" "http://${VPS_HOST}/" | head -n 5
+          fi
