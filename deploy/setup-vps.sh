@@ -197,6 +197,16 @@ EOF
       fi
     fi
   fi
+
+  # Remove legacy webroot directory now that old subdomain 301-redirects to https://afrinlaundry.com
+  if [ -d "/var/www/${OLD_DOMAIN}" ]; then
+    echo "==> Removing legacy web root /var/www/${OLD_DOMAIN}..."
+    run_sudo rm -rf "/var/www/${OLD_DOMAIN}"
+  fi
 fi
+
+echo "==> VPS disk usage summary:"
+df -h /
+run_sudo du -sh /var/www/* 2>/dev/null || true
 
 echo "==> VPS setup complete for ${DOMAIN}."
