@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { MotionConfig } from 'framer-motion'
 import './index.css'
 import { LanguageProvider, useLang } from './context/LanguageContext'
+import { LightboxProvider } from './context/LightboxContext'
 import { ScrollProgressBar } from './components/MotionPrimitives'
 import Header from './components/Header'
 import Hero from './components/Hero'
@@ -98,7 +99,9 @@ function AppContent() {
 function App() {
   return (
     <LanguageProvider>
-      <AppContent />
+      <LightboxProvider>
+        <AppContent />
+      </LightboxProvider>
     </LanguageProvider>
   )
 }

@@ -1,7 +1,8 @@
-import { ShieldCheck } from 'lucide-react'
+import { ShieldCheck, Expand } from 'lucide-react'
 import WhatsAppButton from './WhatsAppButton'
 import { Reveal } from './MotionPrimitives'
 import { useLang } from '../context/LanguageContext'
+import { useLightbox } from '../context/LightboxContext'
 import signageImg from '../assets/afrin-laundry-signage.webp'
 
 const COPY = {
@@ -23,6 +24,7 @@ const COPY = {
 
 export default function WhyUsBanner() {
   const { lang } = useLang()
+  const { openLightbox } = useLightbox()
   const t = COPY[lang] || COPY.en
 
   return (
@@ -34,10 +36,33 @@ export default function WhyUsBanner() {
             alt="Afrin Laundry Makkah 24/7 illuminated storefront on Ibrahim Al Khalil Road"
             loading="lazy"
             decoding="async"
-            className="absolute inset-0 w-full h-full object-cover object-right"
+            onClick={() =>
+              openLightbox({
+                type: 'image',
+                src: signageImg,
+                alt: 'Afrin Laundry Makkah 24/7 illuminated storefront on Ibrahim Al Khalil Road',
+                title: 'Afrin Laundry Makkah — 24/7 Storefront',
+              })
+            }
+            className="absolute inset-0 w-full h-full object-cover object-right cursor-zoom-in"
           />
+          <button
+            type="button"
+            onClick={() =>
+              openLightbox({
+                type: 'image',
+                src: signageImg,
+                alt: 'Afrin Laundry Makkah 24/7 illuminated storefront on Ibrahim Al Khalil Road',
+                title: 'Afrin Laundry Makkah — 24/7 Storefront',
+              })
+            }
+            aria-label="Preview storefront signage photo"
+            className="absolute top-5 end-5 z-20 w-10 h-10 rounded-full bg-[#0B3B2E]/85 hover:bg-[#C89D46] text-[#E5C170] hover:text-[#07241C] backdrop-blur-md flex items-center justify-center border border-[#E5C170]/35 transition cursor-pointer shadow-lg"
+          >
+            <Expand size={15} />
+          </button>
           <div
-            className="absolute inset-0"
+            className="absolute inset-0 pointer-events-none"
             style={{
               background:
                 'linear-gradient(105deg, rgba(7, 36, 28, 0.78) 0%, rgba(11, 59, 46, 0.35) 48%, rgba(7, 36, 28, 0.08) 100%)',

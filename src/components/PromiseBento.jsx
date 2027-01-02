@@ -1,7 +1,8 @@
-import { ArrowUpRight, Star } from 'lucide-react'
+import { ArrowUpRight, Star, Expand } from 'lucide-react'
 import WhatsAppButton from './WhatsAppButton'
 import { StaggerGrid, StaggerItem } from './MotionPrimitives'
 import { useLang } from '../context/LanguageContext'
+import { useLightbox } from '../context/LightboxContext'
 import lobbyImg from '../assets/afrin-laundry-lobby.webp'
 
 const COPY = {
@@ -39,6 +40,7 @@ const COPY = {
 
 export default function PromiseBento() {
   const { lang } = useLang()
+  const { openLightbox } = useLightbox()
   const t = COPY[lang] || COPY.en
 
   return (
@@ -92,26 +94,43 @@ export default function PromiseBento() {
 
           {/* Center: Vertical Lifestyle Image Card */}
           <StaggerItem className="lg:col-span-3 relative rounded-[28px] overflow-hidden min-h-[340px] lg:min-h-full bg-[#0B3B2E] shadow-lg">
-            <img
-              src={lobbyImg}
-              alt="Afrin Laundry Makkah hotel lobby concierge laundry pickup service"
-              loading="lazy"
-              decoding="async"
-              className="w-full h-full object-cover object-center"
-            />
-            <div
-              className="absolute inset-0"
-              style={{
-                background:
-                  'linear-gradient(180deg, rgba(7, 36, 28, 0.05) 35%, rgba(7, 36, 28, 0.78) 100%)',
-              }}
-            />
-            <div className="absolute bottom-5 inset-x-5">
-              <div className="inline-flex items-center gap-2 bg-white/92 backdrop-blur-md text-[#0B3B2E] px-3.5 py-2 rounded-full text-xs font-bold shadow-md">
-                <Star size={14} className="fill-[#C89D46] text-[#C89D46]" />
-                <span>{t.ratingText}</span>
+            <button
+              type="button"
+              onClick={() =>
+                openLightbox({
+                  type: 'image',
+                  src: lobbyImg,
+                  alt: 'Afrin Laundry Makkah hotel lobby concierge laundry pickup service',
+                  title: t.ratingText,
+                })
+              }
+              aria-label="Preview Afrin Laundry Hotel Lobby photo"
+              className="group relative w-full h-full min-h-[340px] block border-0 p-0 bg-transparent cursor-zoom-in text-start"
+            >
+              <img
+                src={lobbyImg}
+                alt="Afrin Laundry Makkah hotel lobby concierge laundry pickup service"
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+              />
+              <div
+                className="absolute inset-0 pointer-events-none"
+                style={{
+                  background:
+                    'linear-gradient(180deg, rgba(7, 36, 28, 0.05) 35%, rgba(7, 36, 28, 0.78) 100%)',
+                }}
+              />
+              <span className="absolute top-4 end-4 w-9 h-9 rounded-full bg-[#0B3B2E]/85 text-[#E5C170] backdrop-blur-sm flex items-center justify-center border border-[#E5C170]/30 transition-transform duration-200 group-hover:scale-110">
+                <Expand size={14} />
+              </span>
+              <div className="absolute bottom-5 inset-x-5 pointer-events-none">
+                <div className="inline-flex items-center gap-2 bg-white/92 backdrop-blur-md text-[#0B3B2E] px-3.5 py-2 rounded-full text-xs font-bold shadow-md">
+                  <Star size={14} className="fill-[#C89D46] text-[#C89D46]" />
+                  <span>{t.ratingText}</span>
+                </div>
               </div>
-            </div>
+            </button>
           </StaggerItem>
 
           {/* Right: Deep Emerald Trust Card */}

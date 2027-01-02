@@ -1,13 +1,54 @@
-import { ArrowUpRight, Zap, Clock, Timer, Truck } from 'lucide-react'
+import { useEffect, useRef } from 'react'
+import { Zap, Clock, Timer, Truck, Expand, Play } from 'lucide-react'
 import WhatsAppButton from './WhatsAppButton'
 import { Reveal, StaggerGrid, StaggerItem } from './MotionPrimitives'
 import { useLang } from '../context/LanguageContext'
+import { useLightbox } from '../context/LightboxContext'
 import imgDryClean from '../assets/afrin-dry-cleaning.webp'
 import imgIroning from '../assets/afrin-pressing-wash.webp'
-import imgWashFold from '../assets/24_7_service.webp'
 import imgIhram from '../assets/ihram-care.webp'
 import imgStain from '../assets/afrin-laundry-lobby.webp'
 import imgDelivery from '../assets/afrin-laundry-team.webp'
+
+const PROMO_VIDEO_SRC = '/video/afrin-laundry-promo.mp4'
+const PROMO_POSTER_SRC = '/video/afrin-laundry-poster.webp'
+
+function AutoPlayCardVideo({ title }) {
+  const videoRef = useRef(null)
+
+  useEffect(() => {
+    const el = videoRef.current
+    if (!el) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          el.play().catch(() => {})
+        } else {
+          el.pause()
+        }
+      },
+      { threshold: 0.25 }
+    )
+
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <video
+      ref={videoRef}
+      src={PROMO_VIDEO_SRC}
+      poster={PROMO_POSTER_SRC}
+      muted
+      loop
+      playsInline
+      preload="metadata"
+      aria-label={`${title} — Afrin Laundry Makkah`}
+      className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+    />
+  )
+}
 
 const COPY = {
   en: {
@@ -40,7 +81,9 @@ const COPY = {
         title: 'Wash & Fold',
         badge: 'Everyday Fresh',
         desc: 'Separate hygienic wash cycles, gentle drying, and neat boutique folding so everyday clothes return ready to wear.',
-        img: imgWashFold,
+        isVideo: true,
+        videoSrc: PROMO_VIDEO_SRC,
+        poster: PROMO_POSTER_SRC,
       },
       {
         title: 'Pure Ihram Care',
@@ -92,7 +135,9 @@ const COPY = {
         title: 'الغسيل والطي',
         badge: 'نظافة يومية',
         desc: 'دورات غسيل منفصلة وصحية وتجفيف لطيف وطي أنيق للملابس اليومية.',
-        img: imgWashFold,
+        isVideo: true,
+        videoSrc: PROMO_VIDEO_SRC,
+        poster: PROMO_POSTER_SRC,
       },
       {
         title: 'العناية النقية بالإحرام',
@@ -118,6 +163,7 @@ const COPY = {
 
 export default function ServicesGrid() {
   const { lang } = useLang()
+  const { openLightbox } = useLightbox()
   const t = COPY[lang] || COPY.en
 
   return (
@@ -139,7 +185,7 @@ export default function ServicesGrid() {
           </p>
         </Reveal>
 
-        {/* 3x2 Service Photo Cards */}
+        {/* 3x2 Service Photo/Video Cards */}
         <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10" stagger={0.07}>
           {t.services.map((srv) => (
             <StaggerItem
@@ -147,33 +193,62 @@ export default function ServicesGrid() {
               className="group luxury-card rounded-[26px] overflow-hidden flex flex-col justify-between"
             >
               <div>
-                {/* Image Header */}
-                <div className="relative aspect-[16/10] overflow-hidden bg-[#0B3B2E]">
-                  <img
-                    src={srv.img}
-                    alt={`${srv.title} — Afrin Laundry Makkah`}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
+                {/* Clickable Media Header (Image or Autoplay Video) */}
+                <button
+                  type="button"
+                  onClick={() =>
+                    openLightbox(
+                      srv.isVideo
+                        ? {
+                            type: 'video',
+                            src: srv.videoSrc,
+                            poster: srv.poster,
+                            title: `${srv.title} — Afrin Laundry Makkah`,
+                          }
+                        : {
+                            type: 'image',
+                            src: srv.img,
+                            alt: `${srv.title} — Afrin Laundry Makkah`,
+                            title: srv.title,
+                          }
+                    )
+                  }
+                  aria-label={`Preview ${srv.title}`}
+                  className="relative aspect-[16/10] w-full overflow-hidden bg-[#0B3B2E] block border-0 p-0 text-start cursor-zoom-in"
+                >
+                  {srv.isVideo ? (
+                    <AutoPlayCardVideo title={srv.title} />
+                  ) : (
+                    <img
+                      src={srv.img}
+                      alt={`${srv.title} — Afrin Laundry Makkah`}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  )}
                   <div
-                    className="absolute inset-0"
+                    className="absolute inset-0 pointer-events-none"
                     style={{
                       background:
                         'linear-gradient(180deg, rgba(7, 36, 28, 0.12) 0%, rgba(7, 36, 28, 0.62) 100%)',
                     }}
                   />
 
-                  {/* Top Row: Badge + Circular Arrow */}
-                  <div className="absolute top-4 inset-x-4 flex items-center justify-between gap-2">
+                  {/* Top Row: Badge + Preview/Arrow Icon */}
+                  <div className="absolute top-4 inset-x-4 flex items-center justify-between gap-2 pointer-events-none">
                     <span className="px-3 py-1 rounded-full text-[0.7rem] font-bold tracking-wide uppercase bg-white/90 text-[#0B3B2E] backdrop-blur-sm">
                       {srv.badge}
                     </span>
-                    <span className="w-9 h-9 rounded-full bg-[#0B3B2E]/85 text-[#E5C170] backdrop-blur-sm flex items-center justify-center border border-[#E5C170]/30 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                      <ArrowUpRight size={16} />
+                    <span className="w-9 h-9 rounded-full bg-[#0B3B2E]/85 text-[#E5C170] backdrop-blur-sm flex items-center justify-center border border-[#E5C170]/30 transition-transform duration-200 group-hover:scale-110">
+                      {srv.isVideo ? (
+                        <Play size={14} className="fill-current ms-0.5" />
+                      ) : (
+                        <Expand size={14} />
+                      )}
                     </span>
                   </div>
-                </div>
+                </button>
 
                 {/* Body */}
                 <div className="p-6 pb-4">

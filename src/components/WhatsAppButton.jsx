@@ -1,7 +1,7 @@
 import { ArrowUpRight, MessageCircle } from 'lucide-react'
 
-export const WHATSAPP_NUMBER = '966559637429'
-export const PHONE_DISPLAY = '+966 55 963 7429'
+export const WHATSAPP_NUMBER = '966555936534'
+export const PHONE_DISPLAY = '+966 55 593 6534'
 export const OWNER_NAME = 'Ripon'
 
 export function buildWhatsAppHref(customMessage) {

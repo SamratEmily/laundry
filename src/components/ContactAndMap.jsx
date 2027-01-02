@@ -8,6 +8,7 @@ import {
   Check,
   MessageCircle,
   ExternalLink,
+  Expand,
 } from 'lucide-react'
 import {
   buildWhatsAppHref,
@@ -17,6 +18,7 @@ import {
 } from './WhatsAppButton'
 import { Reveal, StaggerGrid, StaggerItem } from './MotionPrimitives'
 import { useLang } from '../context/LanguageContext'
+import { useLightbox } from '../context/LightboxContext'
 import signageImg from '../assets/afrin-laundry-signage.webp'
 import qrCodeImg from '../assets/afrin-whatsapp-qr.png'
 
@@ -65,6 +67,7 @@ const COPY = {
 
 export default function ContactAndMap() {
   const { lang } = useLang()
+  const { openLightbox } = useLightbox()
   const t = COPY[lang] || COPY.en
   const [copied, setCopied] = useState(false)
 
@@ -97,15 +100,30 @@ export default function ContactAndMap() {
           <StaggerItem className="lg:col-span-5 emerald-gradient text-white rounded-[28px] p-6 sm:p-8 flex flex-col justify-between shadow-xl shadow-[#0B3B2E]/20 ring-1 ring-[#C89D46]/25">
             <div>
               {/* Storefront Signage Preview */}
-              <div className="rounded-2xl overflow-hidden mb-5 aspect-[16/9] border border-[#E5C170]/25 shadow-md bg-[#072A20]">
+              <button
+                type="button"
+                onClick={() =>
+                  openLightbox({
+                    type: 'image',
+                    src: signageImg,
+                    alt: 'Afrin Laundry Makkah storefront signage on Ibrahim Al Khalil Road, Jarham',
+                    title: `${t.storeName} — ${t.landmark}`,
+                  })
+                }
+                aria-label="Preview Afrin Laundry storefront photo"
+                className="group relative rounded-2xl overflow-hidden mb-5 aspect-[16/9] w-full block border border-[#E5C170]/25 shadow-md bg-[#072A20] p-0 cursor-zoom-in"
+              >
                 <img
                   src={signageImg}
                   alt="Afrin Laundry Makkah storefront signage on Ibrahim Al Khalil Road, Jarham"
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-cover object-center"
+                  className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                 />
-              </div>
+                <span className="absolute top-3 end-3 w-8 h-8 rounded-full bg-[#0B3B2E]/85 text-[#E5C170] backdrop-blur-sm flex items-center justify-center border border-[#E5C170]/30 transition-transform duration-200 group-hover:scale-110">
+                  <Expand size={13} />
+                </span>
+              </button>
 
               <div className="eyebrow-pill-dark mb-3.5">{t.badge}</div>
               <h3 className="font-display font-bold text-3xl text-white mb-1.5">
@@ -177,7 +195,19 @@ export default function ContactAndMap() {
 
               <div className="flex items-center justify-between gap-3 bg-white/8 border border-[#E5C170]/25 rounded-2xl p-2.5 px-3.5">
                 <div className="flex items-center gap-3">
-                  <div className="bg-white p-1 rounded-lg shrink-0">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      openLightbox({
+                        type: 'image',
+                        src: qrCodeImg,
+                        alt: 'Afrin Laundry Makkah WhatsApp QR code for instant hotel pickup',
+                        title: t.scanLabel,
+                      })
+                    }
+                    aria-label="Preview WhatsApp QR Code"
+                    className="bg-white p-1 rounded-lg shrink-0 border-0 cursor-zoom-in hover:scale-105 transition-transform"
+                  >
                     <img
                       src={qrCodeImg}
                       alt="Afrin Laundry Makkah WhatsApp QR code for instant hotel pickup"
@@ -187,7 +217,7 @@ export default function ContactAndMap() {
                       height="44"
                       className="w-11 h-11 object-contain block"
                     />
-                  </div>
+                  </button>
                   <span className="text-xs font-bold text-[#E5C170] leading-tight">
                     {t.scanLabel}
                   </span>

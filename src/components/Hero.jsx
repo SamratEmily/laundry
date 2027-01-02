@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react'
 import { motion as Motion, AnimatePresence } from 'framer-motion'
-import { ArrowUpRight, ShieldCheck, Clock, Star, MapPin } from 'lucide-react'
+import { ArrowUpRight, ShieldCheck, Clock, Star, MapPin, Expand } from 'lucide-react'
 import WhatsAppButton from './WhatsAppButton'
 import { useLang } from '../context/LanguageContext'
+import { useLightbox } from '../context/LightboxContext'
 import heroImg1 from '../assets/afrin-laundry-team.webp'
 import heroImg2 from '../assets/afrin-laundry-signage.webp'
 import heroImg3 from '../assets/ihram-care.webp'
@@ -111,6 +112,7 @@ const COPY = {
 
 export default function Hero() {
   const { lang } = useLang()
+  const { openLightbox } = useLightbox()
   const t = COPY[lang] || COPY.en
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
@@ -168,6 +170,23 @@ export default function Hero() {
               />
             </Motion.div>
           </AnimatePresence>
+
+          {/* Preview Current Hero Photo Button */}
+          <button
+            type="button"
+            onClick={() =>
+              openLightbox({
+                type: 'image',
+                src: current.img,
+                alt: current.alt || current.tab,
+                title: `${current.titleWhite} ${current.titleGold}`,
+              })
+            }
+            aria-label={`Preview ${current.tab} photo`}
+            className="absolute top-4 end-4 sm:top-6 sm:end-6 z-20 w-10 h-10 rounded-full bg-[#07241C]/70 hover:bg-[#C89D46] text-[#E5C170] hover:text-[#07241C] backdrop-blur-md border border-[#E5C170]/35 flex items-center justify-center transition cursor-pointer shadow-lg"
+          >
+            <Expand size={15} />
+          </button>
 
           {/* Top Content Area */}
           <div className="relative z-10 px-5 pt-7 pb-6 sm:px-10 md:px-14 md:pt-14 max-w-3xl">

@@ -7,6 +7,7 @@ import WhatsAppButton, {
   WHATSAPP_NUMBER,
 } from './WhatsAppButton'
 import { useLang } from '../context/LanguageContext'
+import { useLightbox } from '../context/LightboxContext'
 import { Reveal } from './MotionPrimitives'
 import logoIcon from '../assets/afrin-logo.png'
 import qrCodeImg from '../assets/afrin-whatsapp-qr.png'
@@ -20,7 +21,7 @@ const COPY = {
     nameLabel: 'Your name',
     namePh: 'e.g. Mohammed Salman',
     phoneLabel: 'Phone number',
-    phonePh: 'e.g. +966 55 963 7429',
+    phonePh: 'e.g. +966 55 593 6534',
     hotelLabel: 'Hotel name & room',
     hotelPh: 'e.g. Hilton Makkah Convention, Room 412',
     msgLabel: 'Your message (Optional)',
@@ -65,7 +66,7 @@ const COPY = {
     nameLabel: 'الاسم الكامل',
     namePh: 'مثال: محمد سلمان',
     phoneLabel: 'رقم الجوال',
-    phonePh: 'مثال: +966 55 963 7429',
+    phonePh: 'مثال: +966 55 593 6534',
     hotelLabel: 'اسم الفندق ورقم الغرفة',
     hotelPh: 'مثال: هيلتون مكة، غرفة 412',
     msgLabel: 'ملاحظات إضافية (اختياري)',
@@ -106,6 +107,7 @@ const COPY = {
 
 export default function Footer() {
   const { lang } = useLang()
+  const { openLightbox } = useLightbox()
   const t = COPY[lang] || COPY.en
   const [form, setForm] = useState({
     name: '',
@@ -239,7 +241,19 @@ export default function Footer() {
                   </p>
 
                   <div className="rounded-2xl bg-white/[0.08] border border-[#E5C170]/30 p-4 mb-6 flex flex-col sm:flex-row items-center text-center sm:text-start gap-4">
-                    <div className="bg-white p-2 rounded-xl shadow-md shrink-0 ring-2 ring-[#E5C170]/50">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        openLightbox({
+                          type: 'image',
+                          src: qrCodeImg,
+                          alt: 'Afrin Laundry Makkah WhatsApp QR Code',
+                          title: t.qrTitle,
+                        })
+                      }
+                      aria-label="Preview WhatsApp QR Code"
+                      className="bg-white p-2 rounded-xl shadow-md shrink-0 ring-2 ring-[#E5C170]/50 border-0 cursor-zoom-in hover:scale-105 transition-transform"
+                    >
                       <img
                         src={qrCodeImg}
                         alt="Afrin Laundry Makkah WhatsApp QR Code"
@@ -249,7 +263,7 @@ export default function Footer() {
                         height="112"
                         className="w-24 h-24 sm:w-28 sm:h-28 object-contain block"
                       />
-                    </div>
+                    </button>
                     <div className="min-w-0">
                       <div className="inline-flex items-center gap-1.5 text-[#E5C170] text-xs font-bold uppercase tracking-wider mb-1">
                         <QrCode size={14} />

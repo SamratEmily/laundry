@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import { MapPin, Clock, Zap, Search } from 'lucide-react'
+import { MapPin, Clock, Zap, Search, Expand } from 'lucide-react'
 import WhatsAppButton, { buildWhatsAppHref, OWNER_NAME } from './WhatsAppButton'
 import { Reveal, StaggerGrid, StaggerItem } from './MotionPrimitives'
 import { useLang } from '../context/LanguageContext'
+import { useLightbox } from '../context/LightboxContext'
 import afrinTeamImg from '../assets/afrin-laundry-team.webp'
 
 const BADGE_STYLES = {
@@ -164,6 +165,7 @@ const COPY = {
 
 export default function ServiceZones() {
   const { lang } = useLang()
+  const { openLightbox } = useLightbox()
   const t = COPY[lang] || COPY.en
   const [hotel, setHotel] = useState('')
 
@@ -182,13 +184,30 @@ export default function ServiceZones() {
         {/* Split Photo + Warm Gold Card */}
         <StaggerGrid className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch" stagger={0.1}>
           <StaggerItem className="lg:col-span-6 rounded-[24px] sm:rounded-[28px] overflow-hidden bg-[#0B3B2E] min-h-[240px] sm:min-h-[320px] shadow-xl ring-1 ring-[#C89D46]/25">
-            <img
-              src={afrinTeamImg}
-              alt="Afrin Laundry Makkah pickup and delivery team serving Clock Tower, Jabal Omar, and Ajyad hotels"
-              loading="lazy"
-              decoding="async"
-              className="w-full h-full object-cover object-top"
-            />
+            <button
+              type="button"
+              onClick={() =>
+                openLightbox({
+                  type: 'image',
+                  src: afrinTeamImg,
+                  alt: 'Afrin Laundry Makkah pickup and delivery team serving Clock Tower, Jabal Omar, and Ajyad hotels',
+                  title: 'Afrin Laundry Makkah Team & Service',
+                })
+              }
+              aria-label="Preview Afrin Laundry Makkah Team photo"
+              className="group relative w-full h-full block border-0 p-0 bg-transparent cursor-zoom-in"
+            >
+              <img
+                src={afrinTeamImg}
+                alt="Afrin Laundry Makkah pickup and delivery team serving Clock Tower, Jabal Omar, and Ajyad hotels"
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+              />
+              <span className="absolute top-4 end-4 w-9 h-9 rounded-full bg-[#0B3B2E]/85 text-[#E5C170] backdrop-blur-sm flex items-center justify-center border border-[#E5C170]/30 transition-transform duration-200 group-hover:scale-110">
+                <Expand size={14} />
+              </span>
+            </button>
           </StaggerItem>
 
           <StaggerItem className="lg:col-span-6 gold-gradient text-[#07241C] rounded-[28px] p-8 sm:p-11 flex flex-col justify-center shadow-xl shadow-[#C89D46]/20">
