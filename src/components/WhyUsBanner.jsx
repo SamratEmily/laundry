@@ -2,7 +2,7 @@ import { ShieldCheck } from 'lucide-react'
 import WhatsAppButton from './WhatsAppButton'
 import { Reveal } from './MotionPrimitives'
 import { useLang } from '../context/LanguageContext'
-import signageImg from '../assets/afrin-laundry-signage.jpg'
+import signageImg from '../assets/afrin-laundry-signage.webp'
 
 const COPY = {
   en: {
@@ -31,7 +31,9 @@ export default function WhyUsBanner() {
         <div className="relative rounded-[32px] overflow-hidden min-h-[420px] md:min-h-[480px] flex items-end bg-[#072A20] shadow-2xl shadow-[#0B3B2E]/20">
           <img
             src={signageImg}
-            alt="Afrin Laundry Makkah Illuminated Storefront Signage"
+            alt="Afrin Laundry Makkah 24/7 illuminated storefront on Ibrahim Al Khalil Road"
+            loading="lazy"
+            decoding="async"
             className="absolute inset-0 w-full h-full object-cover object-right"
           />
           <div

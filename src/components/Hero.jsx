@@ -3,10 +3,10 @@ import { motion as Motion, AnimatePresence } from 'framer-motion'
 import { ArrowUpRight, ShieldCheck, Clock, Star, MapPin } from 'lucide-react'
 import WhatsAppButton from './WhatsAppButton'
 import { useLang } from '../context/LanguageContext'
-import heroImg1 from '../assets/afrin-laundry-team.jpg'
-import heroImg2 from '../assets/afrin-laundry-signage.jpg'
-import heroImg3 from '../assets/ihram-care.png'
-import heroImg4 from '../assets/delivery_pickup.png'
+import heroImg1 from '../assets/afrin-laundry-team.webp'
+import heroImg2 from '../assets/afrin-laundry-signage.webp'
+import heroImg3 from '../assets/ihram-care.webp'
+import heroImg4 from '../assets/delivery_pickup.webp'
 
 const COPY = {
   en: {
@@ -27,6 +27,7 @@ const COPY = {
         titleGold: 'Makkah Service',
         desc: 'Makkah’s most trusted hotel & residential laundry service — crisp garments, separate hygienic wash cycles, and free doorstep pickup.',
         img: heroImg1,
+        alt: 'Afrin Laundry Makkah team providing 24/7 express hotel laundry service near Masjid Al-Haram',
       },
       {
         tab: 'Fresh Laundry',
@@ -35,6 +36,7 @@ const COPY = {
         titleGold: 'Delivered Fast.',
         desc: 'Same-day wash, steam pressing, and neat packaging returned right to your hotel room or lobby so you can focus on worship.',
         img: heroImg2,
+        alt: 'Afrin Laundry Makkah storefront on Ibrahim Al Khalil Road near Misfalah and Haram',
       },
       {
         tab: 'Special Care',
@@ -43,6 +45,7 @@ const COPY = {
         titleGold: 'Pure Ihram Care',
         desc: 'Every customer’s order is washed individually with 100% fragrance-free, gentle detergents tailored for sacred Ihram, thobes, and abayas.',
         img: heroImg3,
+        alt: 'Fragrance-free Ihram washing and delicate thobe and abaya care in Makkah',
       },
       {
         tab: 'Fast Pickup & Delivery',
@@ -51,6 +54,7 @@ const COPY = {
         titleGold: 'in Minutes',
         desc: 'Free express collection across Clock Tower, Jabal Omar, Ajyad, Aziziyah, and Misfalah — operating 24 hours a day, 7 days a week.',
         img: heroImg4,
+        alt: 'Free 15-minute hotel laundry pickup and delivery across Clock Tower, Jabal Omar, and Ajyad in Makkah',
       },
     ],
   },
@@ -72,6 +76,7 @@ const COPY = {
         titleGold: 'خدمة مكة الفاخرة',
         desc: 'خدمة الغسيل الأكثر موثوقية للحجاج والمقيمين في مكة — غسيل منفصل وصحي واستلام وتوصيل مجاني من باب فندقك.',
         img: heroImg1,
+        alt: 'فريق مغسلة عفرين في مكة المكرمة لخدمة غسيل الفنادق على مدار الساعة بالقرب من الحرم',
       },
       {
         tab: 'غسيل منعش',
@@ -80,6 +85,7 @@ const COPY = {
         titleGold: 'تصل بسرعة فائقة.',
         desc: 'غسيل وكي بالبخار وتغليف أنيق يعود إليك في نفس اليوم لتتفرغ تماماً لعبادتك وراحتك.',
         img: heroImg2,
+        alt: 'واجهة مغسلة عفرين في مكة على طريق إبراهيم الخليل بالقرب من المسفلة والحرم',
       },
       {
         tab: 'عناية خاصة',
@@ -88,6 +94,7 @@ const COPY = {
         titleGold: 'عناية نقية بالإحرام',
         desc: 'يُغسل طلب كل عميل بشكل منفصل تماماً باستخدام منظفات لطيفة وخالية من العطور للإحرام والثياب والعباءات.',
         img: heroImg3,
+        alt: 'غسيل إحرام خالٍ من العطور وعناية خاصة بالثياب والعباءات في مكة المكرمة',
       },
       {
         tab: 'استلام وتوصيل سريع',
@@ -96,6 +103,7 @@ const COPY = {
         titleGold: 'خلال دقائق',
         desc: 'تغطية سريعة ومجانية لبرج الساعة وجبل عمر وأجياد والعزيزية والمسفلة على مدار 24 ساعة طوال الأسبوع.',
         img: heroImg4,
+        alt: 'استلام وتوصيل غسيل مجاني خلال 15 دقيقة لفنادق برج الساعة وجبل عمر وأجياد في مكة',
       },
     ],
   },
@@ -137,7 +145,10 @@ export default function Hero() {
             >
               <img
                 src={current.img}
-                alt={current.tab}
+                alt={current.alt || current.tab}
+                loading="eager"
+                fetchPriority={active === 0 ? 'high' : 'auto'}
+                decoding="async"
                 className="w-full h-full object-cover object-top"
               />
               {/* Editorial Luxury Deep Emerald Overlay */}

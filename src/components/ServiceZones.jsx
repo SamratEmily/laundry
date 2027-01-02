@@ -3,7 +3,7 @@ import { MapPin, Clock, Zap, Search } from 'lucide-react'
 import WhatsAppButton, { buildWhatsAppHref, OWNER_NAME } from './WhatsAppButton'
 import { Reveal, StaggerGrid, StaggerItem } from './MotionPrimitives'
 import { useLang } from '../context/LanguageContext'
-import afrinTeamImg from '../assets/afrin-laundry-team.jpg'
+import afrinTeamImg from '../assets/afrin-laundry-team.webp'
 
 const BADGE_STYLES = {
   green: 'bg-[#16A34A] text-white',
@@ -184,7 +184,9 @@ export default function ServiceZones() {
           <StaggerItem className="lg:col-span-6 rounded-[24px] sm:rounded-[28px] overflow-hidden bg-[#0B3B2E] min-h-[240px] sm:min-h-[320px] shadow-xl ring-1 ring-[#C89D46]/25">
             <img
               src={afrinTeamImg}
-              alt="Afrin Laundry Makkah Team & Service"
+              alt="Afrin Laundry Makkah pickup and delivery team serving Clock Tower, Jabal Omar, and Ajyad hotels"
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover object-top"
             />
           </StaggerItem>

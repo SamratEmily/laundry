@@ -112,24 +112,27 @@ export default function FaqSection() {
                       : 'border-[#0B3B2E]/10 hover:border-[#C89D46]/40'
                   }`}
                 >
-                  <button
-                    type="button"
-                    onClick={() => setOpenIdx(isOpen ? -1 : idx)}
-                    className="w-full px-6 py-5 flex items-center justify-between gap-4 text-start bg-transparent border-0 cursor-pointer"
-                  >
-                    <span className="font-bold text-[0.98rem] sm:text-base text-[#0B3B2E] leading-snug">
-                      {item.q}
-                    </span>
-                    <span
-                      className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-all duration-200 ${
-                        isOpen
-                          ? 'bg-[#0B3B2E] text-[#E5C170] rotate-180'
-                          : 'bg-[#FBF5E6] text-[#8C6820]'
-                      }`}
+                  <h3 className="m-0">
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      onClick={() => setOpenIdx(isOpen ? -1 : idx)}
+                      className="w-full px-6 py-5 flex items-center justify-between gap-4 text-start bg-transparent border-0 cursor-pointer"
                     >
-                      {isOpen ? <Minus size={16} /> : <Plus size={16} />}
-                    </span>
-                  </button>
+                      <span className="font-bold text-[0.98rem] sm:text-base text-[#0B3B2E] leading-snug">
+                        {item.q}
+                      </span>
+                      <span
+                        className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-all duration-200 ${
+                          isOpen
+                            ? 'bg-[#0B3B2E] text-[#E5C170] rotate-180'
+                            : 'bg-[#FBF5E6] text-[#8C6820]'
+                        }`}
+                      >
+                        {isOpen ? <Minus size={16} /> : <Plus size={16} />}
+                      </span>
+                    </button>
+                  </h3>
 
                   <AnimatePresence initial={false}>
                     {isOpen && (

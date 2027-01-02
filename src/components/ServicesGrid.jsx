@@ -2,12 +2,12 @@ import { ArrowUpRight, Zap, Clock, Timer, Truck } from 'lucide-react'
 import WhatsAppButton from './WhatsAppButton'
 import { Reveal, StaggerGrid, StaggerItem } from './MotionPrimitives'
 import { useLang } from '../context/LanguageContext'
-import imgDryClean from '../assets/afrin-dry-cleaning.jpg'
-import imgIroning from '../assets/afrin-pressing-wash.jpg'
-import imgWashFold from '../assets/24_7_service.png'
-import imgIhram from '../assets/ihram-care.png'
-import imgStain from '../assets/afrin-laundry-lobby.jpg'
-import imgDelivery from '../assets/afrin-laundry-team.jpg'
+import imgDryClean from '../assets/afrin-dry-cleaning.webp'
+import imgIroning from '../assets/afrin-pressing-wash.webp'
+import imgWashFold from '../assets/24_7_service.webp'
+import imgIhram from '../assets/ihram-care.webp'
+import imgStain from '../assets/afrin-laundry-lobby.webp'
+import imgDelivery from '../assets/afrin-laundry-team.webp'
 
 const COPY = {
   en: {
@@ -151,7 +151,9 @@ export default function ServicesGrid() {
                 <div className="relative aspect-[16/10] overflow-hidden bg-[#0B3B2E]">
                   <img
                     src={srv.img}
-                    alt={srv.title}
+                    alt={`${srv.title} — Afrin Laundry Makkah`}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <div

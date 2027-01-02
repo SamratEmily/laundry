@@ -17,7 +17,7 @@ import {
 } from './WhatsAppButton'
 import { Reveal, StaggerGrid, StaggerItem } from './MotionPrimitives'
 import { useLang } from '../context/LanguageContext'
-import signageImg from '../assets/afrin-laundry-signage.jpg'
+import signageImg from '../assets/afrin-laundry-signage.webp'
 import qrCodeImg from '../assets/afrin-whatsapp-qr.png'
 
 const AFRIN_MAP_EMBED =
@@ -100,7 +100,9 @@ export default function ContactAndMap() {
               <div className="rounded-2xl overflow-hidden mb-5 aspect-[16/9] border border-[#E5C170]/25 shadow-md bg-[#072A20]">
                 <img
                   src={signageImg}
-                  alt="Afrin Laundry Makkah Storefront Sign"
+                  alt="Afrin Laundry Makkah storefront signage on Ibrahim Al Khalil Road, Jarham"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-center"
                 />
               </div>
@@ -178,7 +180,11 @@ export default function ContactAndMap() {
                   <div className="bg-white p-1 rounded-lg shrink-0">
                     <img
                       src={qrCodeImg}
-                      alt="WhatsApp QR Code"
+                      alt="Afrin Laundry Makkah WhatsApp QR code for instant hotel pickup"
+                      loading="lazy"
+                      decoding="async"
+                      width="44"
+                      height="44"
                       className="w-11 h-11 object-contain block"
                     />
                   </div>

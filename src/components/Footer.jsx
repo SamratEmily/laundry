@@ -147,12 +147,14 @@ export default function Footer() {
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-bold text-[#0B3B2E] mb-1.5">
+                      <label htmlFor="pickup-name" className="block text-xs font-bold text-[#0B3B2E] mb-1.5">
                         {t.nameLabel}
                       </label>
                       <input
+                        id="pickup-name"
                         type="text"
                         required
+                        autoComplete="name"
                         value={form.name}
                         onChange={(e) => setForm({ ...form, name: e.target.value })}
                         placeholder={t.namePh}
@@ -161,12 +163,14 @@ export default function Footer() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-[#0B3B2E] mb-1.5">
+                      <label htmlFor="pickup-phone" className="block text-xs font-bold text-[#0B3B2E] mb-1.5">
                         {t.phoneLabel}
                       </label>
                       <input
+                        id="pickup-phone"
                         type="tel"
                         required
+                        autoComplete="tel"
                         value={form.phone}
                         onChange={(e) => setForm({ ...form, phone: e.target.value })}
                         placeholder={t.phonePh}
@@ -177,10 +181,11 @@ export default function Footer() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#0B3B2E] mb-1.5">
+                    <label htmlFor="pickup-hotel" className="block text-xs font-bold text-[#0B3B2E] mb-1.5">
                       {t.hotelLabel}
                     </label>
                     <input
+                      id="pickup-hotel"
                       type="text"
                       required
                       value={form.hotel}
@@ -191,10 +196,11 @@ export default function Footer() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#0B3B2E] mb-1.5">
+                    <label htmlFor="pickup-msg" className="block text-xs font-bold text-[#0B3B2E] mb-1.5">
                       {t.msgLabel}
                     </label>
                     <textarea
+                      id="pickup-msg"
                       rows={3}
                       value={form.message}
                       onChange={(e) => setForm({ ...form, message: e.target.value })}
@@ -236,7 +242,11 @@ export default function Footer() {
                     <div className="bg-white p-2 rounded-xl shadow-md shrink-0 ring-2 ring-[#E5C170]/50">
                       <img
                         src={qrCodeImg}
-                        alt="Afrin Laundry WhatsApp QR Code"
+                        alt="Afrin Laundry Makkah WhatsApp QR Code"
+                        loading="lazy"
+                        decoding="async"
+                        width="112"
+                        height="112"
                         className="w-24 h-24 sm:w-28 sm:h-28 object-contain block"
                       />
                     </div>
@@ -286,7 +296,11 @@ export default function Footer() {
                   <div className="w-12 h-12 rounded-2xl bg-[#0B3B2E] overflow-hidden ring-1 ring-[#E5C170]/50 shadow-md flex items-center justify-center">
                     <img
                       src={logoIcon}
-                      alt={t.brand}
+                      alt={`${t.brand} Makkah Logo`}
+                      loading="lazy"
+                      decoding="async"
+                      width="48"
+                      height="48"
                       className="w-full h-full object-cover"
                     />
                   </div>
@@ -333,7 +347,7 @@ export default function Footer() {
                 </ul>
               </div>
 
-              <div className="md:col-span-3">
+              <nav aria-label="Quick links" className="md:col-span-3">
                 <h4 className="text-xs font-bold tracking-[0.18em] uppercase text-[#E5C170] mb-4">
                   {t.quickHeading}
                 </h4>
@@ -349,7 +363,7 @@ export default function Footer() {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </nav>
             </div>
 
             <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">

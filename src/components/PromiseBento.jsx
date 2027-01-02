@@ -2,7 +2,7 @@ import { ArrowUpRight, Star } from 'lucide-react'
 import WhatsAppButton from './WhatsAppButton'
 import { StaggerGrid, StaggerItem } from './MotionPrimitives'
 import { useLang } from '../context/LanguageContext'
-import lobbyImg from '../assets/afrin-laundry-lobby.jpg'
+import lobbyImg from '../assets/afrin-laundry-lobby.webp'
 
 const COPY = {
   en: {
@@ -94,7 +94,9 @@ export default function PromiseBento() {
           <StaggerItem className="lg:col-span-3 relative rounded-[28px] overflow-hidden min-h-[340px] lg:min-h-full bg-[#0B3B2E] shadow-lg">
             <img
               src={lobbyImg}
-              alt="Afrin Laundry Makkah Hotel Lobby Concierge Desk"
+              alt="Afrin Laundry Makkah hotel lobby concierge laundry pickup service"
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover object-center"
             />
             <div

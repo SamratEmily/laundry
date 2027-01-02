@@ -107,7 +107,9 @@ export default function Header() {
           <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-[#0B3B2E] overflow-hidden shadow-md ring-1 ring-[#C89D46]/50 flex items-center justify-center">
             <img
               src={logoIcon}
-              alt="Afrin Laundry"
+              alt="Afrin Laundry Makkah Logo"
+              width="44"
+              height="44"
               className="w-full h-full object-cover"
             />
           </div>
@@ -121,7 +123,7 @@ export default function Header() {
           </div>
         </a>
 
-        <nav className="hidden lg:flex items-center gap-6">
+        <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-6">
           <a
             href="#top"
             className="text-sm font-semibold text-[#0E1B16] hover:text-[#C89D46] transition-colors no-underline"
@@ -137,6 +139,8 @@ export default function Header() {
           >
             <button
               type="button"
+              aria-expanded={dropdownOpen}
+              aria-haspopup="true"
               onClick={() => setDropdownOpen((v) => !v)}
               className="inline-flex items-center gap-1 text-sm font-semibold text-[#0E1B16] hover:text-[#C89D46] transition-colors cursor-pointer bg-transparent border-0 p-0"
             >
@@ -250,6 +254,7 @@ export default function Header() {
 
           <button
             type="button"
+            aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((v) => !v)}
             className="lg:hidden w-10 h-10 rounded-full bg-[#0B3B2E] text-[#E5C170] flex items-center justify-center cursor-pointer border-0"
             aria-label="Toggle Menu"

@@ -21,12 +21,50 @@ import Footer from './components/Footer'
 import FloatingWhatsApp from './components/FloatingWhatsApp'
 import InstallPrompt from './components/InstallPrompt'
 
+const SEO_META = {
+  en: {
+    title: 'Afrin Laundry Makkah — 24/7 Express Hotel Laundry & Free 15-Min Pickup',
+    description:
+      "Afrin Laundry is Makkah's 24/7 express laundry service near Masjid Al-Haram. Free 15-minute hotel pickup across Clock Tower, Jabal Omar, Ajyad, Misfalah & Aziziyah. Separate hygienic washing, fragrance-free Ihram care, dry cleaning & steam pressing from 12 SAR/kg.",
+    ogTitle: 'Afrin Laundry Makkah — 24/7 Express Hotel Laundry & Free 15-Min Pickup',
+    ogDescription:
+      'Separate hygienic washing, 100% fragrance-free Ihram care, dry cleaning, and free 15-minute hotel pickup across Clock Tower, Jabal Omar, Ajyad & all Makkah zones.',
+    locale: 'en_US',
+    canonical: 'https://afrinlaundry.com/',
+  },
+  ar: {
+    title: 'مغسلة عفرين مكة — خدمة غسيل ملابس فندقية 24/7 واستلام مجاني خلال 15 دقيقة',
+    description:
+      'مغسلة عفرين في مكة المكرمة بالقرب من المسجد الحرام: استلام وتوصيل مجاني للفنادق خلال 15 دقيقة في برج الساعة وجبل عمر وأجياد والمسفلة والعزيزية. غسيل منفصل وصحي وعناية خالية من العطور بالإحرام وكي بالبخار ابتداءً من 12 ريال/كغ.',
+    ogTitle: 'مغسلة عفرين مكة — غسيل ملابس فندقي سريع 24/7 واستلام مجاني',
+    ogDescription:
+      'غسيل منفصل وصحي، عناية خالية من العطور بالإحرام، تنظيف جاف وكي بالبخار، واستلام مجاني من فندقك في مكة خلال 15 دقيقة.',
+    locale: 'ar_SA',
+    canonical: 'https://afrinlaundry.com/?lang=ar',
+  },
+}
+
+function setMetaTag(selector, attr, value) {
+  const el = document.querySelector(selector)
+  if (el) el.setAttribute(attr, value)
+}
+
 function AppContent() {
   const { lang } = useLang()
 
   useEffect(() => {
+    const meta = SEO_META[lang] || SEO_META.en
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'
     document.documentElement.lang = lang
+    document.title = meta.title
+    setMetaTag('meta[name="description"]', 'content', meta.description)
+    setMetaTag('meta[property="og:title"]', 'content', meta.ogTitle)
+    setMetaTag('meta[property="og:description"]', 'content', meta.ogDescription)
+    setMetaTag('meta[property="og:locale"]', 'content', meta.locale)
+    setMetaTag('meta[property="og:url"]', 'content', meta.canonical)
+    setMetaTag('meta[name="twitter:title"]', 'content', meta.ogTitle)
+    setMetaTag('meta[name="twitter:description"]', 'content', meta.ogDescription)
+    setMetaTag('link[rel="canonical"]', 'href', meta.canonical)
   }, [lang])
 
   return (
