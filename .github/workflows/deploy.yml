@@ -72,8 +72,10 @@ jobs:
             echo "Missing required secrets: VPS_HOST, VPS_USER, VPS_PASSWORD"
             exit 1
           fi
-          sshpass -p "$VPS_PASSWORD" ssh -o StrictHostKeyChecking=no \
-            "${VPS_USER}@${VPS_HOST}" 'bash -s' < deploy/setup-vps.sh
+          sshpass -p "$VPS_PASSWORD" scp -o StrictHostKeyChecking=no \
+            deploy/setup-vps.sh "${VPS_USER}@${VPS_HOST}:/tmp/setup-afrinlaundry-vps.sh"
+          printf '%s\n' "$VPS_PASSWORD" | sshpass -p "$VPS_PASSWORD" ssh -o StrictHostKeyChecking=no \
+            "${VPS_USER}@${VPS_HOST}" 'bash /tmp/setup-afrinlaundry-vps.sh; status=$?; rm -f /tmp/setup-afrinlaundry-vps.sh; exit $status'
 
       - name: Sync dist to VPS
         env:
